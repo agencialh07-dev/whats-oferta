@@ -9,8 +9,13 @@
   var SENSITIVE_CHAT_IDS = { sophie: true, noah: true, ava: true };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var seq = 1;
-  // Add the checkout URL for each pack here when it is ready.
-  var CHECKOUT_URLS = { 100: '', 500: '', 1500: '', 5000: '', 10000: '' };
+  var CHECKOUT_URLS = document.body.classList.contains('saas3-mode') ? {
+    100: 'https://elevpaybr.com.br/c/100-credits-ej3p2',
+    500: 'https://elevpaybr.com.br/c/500-credits',
+    1500: 'https://elevpaybr.com.br/c/1500-credits-aqk7q',
+    5000: 'https://elevpaybr.com.br/c/5000-credits-qbonn',
+    10000: 'https://elevpaybr.com.br/c/10000-credits'
+  } : {};
 
   function toMin(t) {
     var m = /(\d+):(\d+)\s*(AM|PM)/i.exec(t);
