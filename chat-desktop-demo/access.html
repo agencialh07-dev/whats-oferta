@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1110">
   <meta name="description" content="Enter your phone number to start accessing WhatsApp.">
   <title>Spy Whatsapp</title>
-  <link rel="stylesheet" href="css/access.css?v=3">
+  <link rel="stylesheet" href="css/access.css?v=4">
 </head>
 <body>
   <main class="page">
@@ -21,10 +21,10 @@
           <span class="secure-note"><span aria-hidden="true">◈</span> Secure connection</span>
         </div>
         <label for="country">Country or region</label>
-        <input class="region-search" id="region-search" type="search" placeholder="Search by name or code (e.g. +55)" aria-label="Search countries or regions" aria-controls="country" hidden>
-        <p class="region-search-status" id="region-search-status" role="status"></p>
         <div class="country-wrap">
           <span id="country-flag" aria-hidden="true">🇺🇸</span>
+          <input class="region-search" id="region-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="region-results" autocomplete="off" placeholder="Search by name or code" hidden>
+          <div class="region-results" id="region-results" role="listbox" aria-label="Countries and regions" hidden></div>
           <select id="country" name="country" autocomplete="country">
             <option value="US" data-code="+1" data-flag="🇺🇸" selected>United States (+1)</option>
             <option value="CA" data-code="+1" data-flag="🇨🇦">Canada (+1)</option>
@@ -152,6 +152,6 @@
     </section>
   </main>
   <script src="js/region-calling-codes.js"></script>
-  <script src="js/access.js?v=2"></script>
+  <script src="js/access.js?v=3"></script>
 </body>
 </html>

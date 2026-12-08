@@ -55,13 +55,13 @@
   };
 
   var regionSearch = document.getElementById('region-search');
-  var regionSearchStatus = document.getElementById('region-search-status');
+  var regionResults = document.getElementById('region-results');
 
   function normalizeRegionSearch(value) {
     return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
   }
 
-  if (regionSearch && window.regionCallingCodes && typeof Intl.DisplayNames === 'function') {
+  if (regionSearch && regionResults && window.regionCallingCodes && typeof Intl.DisplayNames === 'function') {
     var englishRegions = new Intl.DisplayNames(['en'], { type: 'region' });
     var portugueseRegions = new Intl.DisplayNames(['pt'], { type: 'region' });
     var regions = Object.entries(window.regionCallingCodes).flatMap(function (entry) {
@@ -77,43 +77,106 @@
       });
     }).sort(function (a, b) { return a.name.localeCompare(b.name, 'en'); });
 
-    function filterRegions() {
-      var query = normalizeRegionSearch(regionSearch.value);
-      var selected = country.value;
-      var matches = regions.filter(function (region) {
+    var selected = country.value;
+    country.replaceChildren.apply(country, regions.map(function (region) { return region.option; }));
+    country.value = selected;
+    country.hidden = true;
+    document.querySelector('label[for="country"]').htmlFor = regionSearch.id;
+    regionSearch.hidden = false;
+
+    var matches = [];
+    var activeIndex = -1;
+
+    function closeRegions() {
+      regionResults.hidden = true;
+      regionSearch.setAttribute('aria-expanded', 'false');
+      regionSearch.removeAttribute('aria-activedescendant');
+      regionSearch.value = country.selectedOptions[0].text;
+    }
+
+    function filterRegions(value) {
+      var query = normalizeRegionSearch(value);
+      matches = regions.filter(function (region) {
         if (/^\+?\d+$/.test(query)) {
           return region.option.dataset.code.slice(1).startsWith(query.replace(/^\+/, ''));
         }
         return region.search.includes(query) || region.option.value.toLowerCase() === query;
       });
-      var options = matches.map(function (region) { return region.option; });
-      var current = regions.find(function (region) { return region.option.value === selected; });
-      if (current) {
-        current.option.hidden = !options.includes(current.option);
-        if (current.option.hidden) options.unshift(current.option);
-      }
-      options.forEach(function (option) {
-        if (!current || option !== current.option) option.hidden = false;
+      var options = matches.map(function (region) {
+        var item = document.createElement('div');
+        item.id = 'region-option-' + region.option.value;
+        item.dataset.region = region.option.value;
+        item.tabIndex = -1;
+        item.setAttribute('role', 'option');
+        item.setAttribute('aria-selected', String(region.option.value === country.value));
+        item.textContent = region.option.text;
+        return item;
       });
-      country.replaceChildren.apply(country, options);
-      country.value = selected;
-      regionSearchStatus.textContent = !query ? '' : matches.length
-        ? matches.length + (matches.length === 1 ? ' match' : ' matches')
-        : 'No regions found. Try a different name or code.';
+      if (!options.length) {
+        var empty = document.createElement('div');
+        empty.setAttribute('role', 'option');
+        empty.setAttribute('aria-disabled', 'true');
+        empty.textContent = 'No regions found';
+        options.push(empty);
+      }
+      regionResults.replaceChildren.apply(regionResults, options);
+      regionResults.hidden = false;
+      regionResults.scrollTop = 0;
+      activeIndex = -1;
+      regionSearch.removeAttribute('aria-activedescendant');
+      regionSearch.setAttribute('aria-expanded', 'true');
     }
 
-    filterRegions();
-    regionSearch.hidden = false;
-    regionSearch.addEventListener('input', filterRegions);
-    regionSearch.addEventListener('keydown', function (event) {
-      if (event.key === 'Enter' || event.key === 'ArrowDown') {
-        event.preventDefault();
-        country.focus();
+    function chooseRegion(id) {
+      country.value = id;
+      country.dispatchEvent(new Event('change', { bubbles: true }));
+      closeRegions();
+    }
+
+    closeRegions();
+    regionSearch.addEventListener('focus', function () {
+      regionSearch.select();
+      filterRegions('');
+    });
+    regionSearch.addEventListener('click', function () {
+      if (regionResults.hidden) {
+        regionSearch.select();
+        filterRegions('');
       }
     });
-    country.addEventListener('change', function () {
-      regionSearch.value = '';
-      filterRegions();
+    regionSearch.addEventListener('input', function () { filterRegions(regionSearch.value); });
+    regionSearch.addEventListener('blur', function (event) {
+      if (!regionResults.contains(event.relatedTarget)) closeRegions();
+    });
+    regionResults.addEventListener('mousedown', function (event) {
+      if (event.target.closest('[data-region]')) event.preventDefault();
+    });
+    regionResults.addEventListener('click', function (event) {
+      var item = event.target.closest('[data-region]');
+      if (item) chooseRegion(item.dataset.region);
+    });
+    regionSearch.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !regionResults.hidden) {
+        event.preventDefault();
+        closeRegions();
+      }
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        if (regionResults.hidden) filterRegions('');
+        else if (matches.length) chooseRegion(matches[Math.max(activeIndex, 0)].option.value);
+      }
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (regionResults.hidden) filterRegions('');
+        if (!matches.length) return;
+        if (activeIndex !== -1) regionResults.children[activeIndex].classList.remove('is-active');
+        activeIndex = event.key === 'ArrowDown' ? Math.min(activeIndex + 1, matches.length - 1) :
+          activeIndex === -1 ? matches.length - 1 : Math.max(activeIndex - 1, 0);
+        var item = regionResults.children[activeIndex];
+        item.classList.add('is-active');
+        regionSearch.setAttribute('aria-activedescendant', item.id);
+        item.scrollIntoView({ block: 'nearest' });
+      }
     });
   }
 

@@ -35,15 +35,33 @@
 
 .region-search {
   width: 100%;
-  min-height: 42px;
-  margin: 0 0 8px;
-  padding: 8px 13px;
-  border: 1px solid #34443b;
-  border-radius: 9px;
-  background: #0d1511;
+  min-width: 0;
+  height: 100%;
+  padding: 0 40px 0 11px;
+  border: 0;
+  outline: 0;
+  background: transparent;
   color: #eff6f0;
   font-size: 13px;
 }
-.region-search:focus-visible { outline: 2px solid #65d98e; outline-offset: 2px; }
-.region-search-status { margin: 0 0 8px; color: #a8c8b3; font-size: 12px; text-align: left; }
-.region-search-status:empty { margin: 0; }
+.region-results {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 5px);
+  inset-inline: -1px;
+  max-height: min(240px, 45vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  border: 1px solid #34443b;
+  border-radius: 9px;
+  background: #111a17;
+  box-shadow: 0 8px 20px #0007;
+  text-align: left;
+  font-size: 13px;
+}
+.region-results [role="option"] { padding: 9px 10px; border-radius: 5px; }
+.region-results [data-region] { cursor: pointer; }
+.region-results [data-region]:hover,
+.region-results .is-active { background: #254635; }
+.region-results [aria-disabled="true"] { color: #a8c8b3; }
