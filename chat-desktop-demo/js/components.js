@@ -217,6 +217,13 @@
     '</div>';
   }
 
+  function messageText(text, id, locked, tag) {
+    return '<' + tag + ' class="text-wrap' + (locked ? ' is-text-locked' : '') + '">' +
+      '<span class="text"' + (locked ? ' aria-hidden="true">•••••• ••••••• ••••••' : '>' + esc(text)) + '</span>' +
+      (locked ? '<button class="message-reveal" type="button" data-action="unlock-message-text" data-id="' + esc(id) + '">Reveal text · 100 credits</button>' : '') +
+      '<span class="meta-spacer"></span></' + tag + '>';
+  }
+
   function message(m, c, opts) {
     var out = m.from === 'me';
     var meta = '<span class="meta' + (m.type === 'image' && !m.caption ? ' on-media' : '') + '"><time>' + esc(m.time) + '</time>' + (out ? ticks(m.status) : '') + '</span>';
@@ -229,8 +236,8 @@
       // Empty slot: shows img/<art>.jpg if you add that file, otherwise stays blank.
       body = '<figure class="media' + (opts.unlocked ? ' is-unlocked' : '') + (opts.loading ? ' is-loading' : '') + '" data-action="unlock-media" data-id="' + m.id + '" tabindex="0" role="button" aria-label="Open photo for 500 credits"><div class="media-art' + (opts.unlocked ? ' is-unlocked' : '') + '" role="img" aria-label="Photo">' +
         A.illustration(m.art) + (opts.loading ? '<span class="media-loading" role="status"><i class="credit-spinner"></i><small>Loading photo…</small></span>' : opts.unlocked ? '' : '<span class="media-lock">' + icon('lock') + '<small>500 credits</small></span>') + '</div>' +
-        (m.caption ? '<figcaption class="text-wrap"><span class="text">' + esc(m.caption) + '</span><span class="meta-spacer"></span></figcaption>' : '') +
-        '</figure>';
+        (m.caption && !opts.separateCaption ? messageText(m.caption, m.id, false, 'figcaption') : '') +
+        '</figure>' + (m.caption && opts.separateCaption ? messageText(m.caption, m.id, opts.textLocked, 'div') : '');
     } else if (m.type === 'viewonce') {
       kind = ' viewonce-bubble';
       body = '<figure class="media' + (opts.unlocked ? ' is-unlocked' : '') + (opts.loading ? ' is-loading' : '') + '" data-action="unlock-media" data-id="' + m.id + '" tabindex="0" role="button" aria-label="Open photo for 500 credits"><div class="media-art' + (opts.unlocked ? ' is-unlocked' : '') + '" role="img" aria-label="View-once photo preview">' +
@@ -239,7 +246,7 @@
       kind = ' audio-bubble';
       body = audioBody(m, c, opts.unlocked, opts.loading, opts.profileUnlocked, opts.profileLoading);
     } else {
-      body = '<div class="text-wrap"><span class="text">' + esc(m.text) + '</span><span class="meta-spacer"></span></div>';
+      body = messageText(m.text, m.id, opts.textLocked, 'div');
     }
 
     return '<div class="msg-row ' + (out ? 'out' : 'in') + (opts.tail ? ' tail' : '') + '" data-id="' + m.id + '">' +

@@ -6,10 +6,11 @@
   'use strict';
   var ui = SpyWhatsApp.ui;
   var paidMode = document.body.classList.contains('saas2-mode');
+  var saas3Mode = document.body.classList.contains('saas3-mode');
   var SENSITIVE_CHAT_IDS = { sophie: true, noah: true, ava: true, mia: true, daniel: true, lucas: true };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var seq = 1;
-  var CHECKOUT_URLS = document.body.classList.contains('saas3-mode') ? {
+  var CHECKOUT_URLS = saas3Mode ? {
     100: 'https://elevpaybr.com.br/c/100-credits-ej3p2',
     500: 'https://elevpaybr.com.br/c/500-credits',
     1500: 'https://elevpaybr.com.br/c/1500-credits-aqk7q',
@@ -76,6 +77,7 @@
     media: 'spywhatsapp-unlocked-media-v1',
     profiles: 'spywhatsapp-unlocked-profiles-v1',
     history: 'spywhatsapp-unlocked-history-v1',
+    messageText: 'spywhatsapp-unlocked-message-text-v1',
     contacts: 'spywhatsapp-unlocked-contacts-v1'
   };
   [
@@ -109,6 +111,7 @@
     unlockedProfiles: loadFlagMap(STORAGE.profiles),
     loadingProfiles: {},
     unlockedConversations: loadFlagMap(STORAGE.history),
+    unlockedMessageText: loadFlagMap(STORAGE.messageText),
     pendingHistoryId: null,
     historyPromptDismissed: {},
     unlockedContacts: paidMode ? true : loadFlag(STORAGE.contacts),
@@ -367,6 +370,8 @@
         tail: m.from !== prevFrom,
         unlocked: paidMode ? false : !!state.unlockedMedia[m.id],
         loading: paidMode ? '' : state.loadingMedia[m.id] || '',
+        separateCaption: saas3Mode,
+        textLocked: saas3Mode && !m.localDraft && !state.unlockedMessageText[m.id],
         profileUnlocked: paidMode ? false : !!state.unlockedProfiles[c.id],
         profileLoading: paidMode ? '' : !!state.loadingProfiles[c.id]
       });
@@ -541,7 +546,7 @@
     if (!c || !ta) return;
     var text = ta.value.replace(/^\s+|\s+$/g, '');
     if (!text) return;
-    var msg = { id: 'm' + (seq++), from: 'me', type: 'text', text: text, time: fmtTime(new Date()), day: 'Today', status: 'sent', sortKey: maxKey() + 1 };
+    var msg = { id: 'm' + (seq++), from: 'me', type: 'text', text: text, time: fmtTime(new Date()), day: 'Today', status: 'sent', sortKey: maxKey() + 1, localDraft: true };
     c.messages.push(msg);
     ta.value = '';
     state.drafts[c.id] = '';
@@ -721,6 +726,22 @@
         renderHeader();
         toast('Profile photo loaded');
       }, 500000000);
+    },
+    'unlock-message-text': function (el) {
+      var c = active(), id = el.dataset.id;
+      if (!saas3Mode || !c || state.unlockedMessageText[id]) return;
+      var message = c.messages.find(function (item) { return item.id === id; });
+      var text = message && (message.type === 'image' ? message.caption : message.type === 'text' ? message.text : '');
+      if (!text || message.localDraft || !spendCredits(100)) return;
+      state.unlockedMessageText[id] = true;
+      saveFlagMap(STORAGE.messageText, state.unlockedMessageText);
+      var preview = $('.text', el.parentElement);
+      preview.textContent = text;
+      preview.removeAttribute('aria-hidden');
+      preview.tabIndex = -1;
+      el.parentElement.classList.remove('is-text-locked');
+      preview.focus({ preventScroll: true });
+      el.remove();
     },
     'unlock-media': function (el) {
       loadMedia(el, 'photo');
