@@ -6,7 +6,7 @@
   'use strict';
   var ui = SpyWhatsApp.ui;
   var paidMode = document.body.classList.contains('saas2-mode');
-  var SENSITIVE_CHAT_IDS = { sophie: true, noah: true, ava: true };
+  var SENSITIVE_CHAT_IDS = { sophie: true, noah: true, ava: true, mia: true, daniel: true, lucas: true };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var seq = 1;
   var CHECKOUT_URLS = document.body.classList.contains('saas3-mode') ? {
@@ -391,7 +391,7 @@
 
   function openChat(id) {
     var c = getChat(id);
-    if (!c) return;
+    if (!c || (paidMode && SENSITIVE_CHAT_IDS[id])) return;
     var allowed = state.unlockedContacts || orderedChats().slice(0, 6).some(function (item) { return item.id === id; });
     if (!allowed) {
       showContactUnlock(true);
