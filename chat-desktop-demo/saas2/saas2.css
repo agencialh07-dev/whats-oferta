@@ -4,10 +4,18 @@ body.saas2-mode .credit-wallet,
 body.saas2-mode .credit-packs,
 body.saas2-mode .offer-backdrop,
 body.saas2-mode .session-backdrop { display:none !important; }
+@media (min-width:761px) {
+  body.saas2-mode .app { padding:12px 16px 16px; }
+  body.saas2-mode .shell {
+    width:min(1440px, 100%);
+    height:calc(100vh - 86px);
+    height:calc(100dvh - 86px);
+  }
+}
 body.saas2-mode .chat-credit-hint { color:var(--text-2); }
-body.saas2-mode .chat-row.is-sensitive .chat-name,
-body.saas2-mode .chat-row.is-sensitive .chat-preview,
-body.saas2-mode .chat-row.is-sensitive .chat-time { filter:blur(5px); user-select:none; }
+body.saas2-mode .chat-row .chat-name,
+body.saas2-mode .chat-row .chat-preview,
+body.saas2-mode .chat-row .chat-time { filter:blur(5px); user-select:none; }
 body.saas2-mode .chat-row.is-sensitive .chat-item { cursor:not-allowed; }
 body.saas2-mode .chat-row.is-sensitive::after { position:absolute; top:50%; right:17px; content:'🔒'; z-index:2; transform:translateY(-50%); font-size:13px; text-shadow:0 1px 4px #000; pointer-events:none; }
 body.saas2-mode .chat-more { opacity:.45; cursor:not-allowed !important; pointer-events:none; }
