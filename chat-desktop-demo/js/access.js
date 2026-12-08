@@ -54,8 +54,72 @@
     }
   };
 
+  var regionSearch = document.getElementById('region-search');
+  var regionSearchStatus = document.getElementById('region-search-status');
+
+  function normalizeRegionSearch(value) {
+    return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+  }
+
+  if (regionSearch && window.regionCallingCodes && typeof Intl.DisplayNames === 'function') {
+    var englishRegions = new Intl.DisplayNames(['en'], { type: 'region' });
+    var portugueseRegions = new Intl.DisplayNames(['pt'], { type: 'region' });
+    var regions = Object.entries(window.regionCallingCodes).flatMap(function (entry) {
+      var dial = '+' + entry[0];
+      return entry[1].split(' ').map(function (id) {
+        var name = englishRegions.of(id);
+        var option = new Option(name + ' (' + dial + ')', id);
+        option.dataset.code = dial;
+        option.dataset.flag = String.fromCodePoint.apply(null, Array.from(id, function (letter) {
+          return 127397 + letter.charCodeAt(0);
+        }));
+        return { option: option, name: name, search: normalizeRegionSearch(name + ' ' + portugueseRegions.of(id)) };
+      });
+    }).sort(function (a, b) { return a.name.localeCompare(b.name, 'en'); });
+
+    function filterRegions() {
+      var query = normalizeRegionSearch(regionSearch.value);
+      var selected = country.value;
+      var matches = regions.filter(function (region) {
+        if (/^\+?\d+$/.test(query)) {
+          return region.option.dataset.code.slice(1).startsWith(query.replace(/^\+/, ''));
+        }
+        return region.search.includes(query) || region.option.value.toLowerCase() === query;
+      });
+      var options = matches.map(function (region) { return region.option; });
+      var current = regions.find(function (region) { return region.option.value === selected; });
+      if (current) {
+        current.option.hidden = !options.includes(current.option);
+        if (current.option.hidden) options.unshift(current.option);
+      }
+      options.forEach(function (option) {
+        if (!current || option !== current.option) option.hidden = false;
+      });
+      country.replaceChildren.apply(country, options);
+      country.value = selected;
+      regionSearchStatus.textContent = !query ? '' : matches.length
+        ? matches.length + (matches.length === 1 ? ' match' : ' matches')
+        : 'No regions found. Try a different name or code.';
+    }
+
+    filterRegions();
+    regionSearch.hidden = false;
+    regionSearch.addEventListener('input', filterRegions);
+    regionSearch.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === 'ArrowDown') {
+        event.preventDefault();
+        country.focus();
+      }
+    });
+    country.addEventListener('change', function () {
+      regionSearch.value = '';
+      filterRegions();
+    });
+  }
+
   function renderMap(countryCode) {
     var detailed = detailedMaps[countryCode];
+    countryMap.style.display = detailed || mapShapes[countryCode] ? '' : 'none';
     if (detailed) {
       var clipId = 'region-clip-' + countryCode.toLowerCase();
       var dots = detailed.dots.split(' ').map(function (pair) {
@@ -69,13 +133,14 @@
       return;
     }
     countryMap.setAttribute('viewBox', '0 0 200 120');
-    countryMap.innerHTML = '<path class="map-country-shape" d="' + (mapShapes[countryCode] || mapShapes.US) + '"/>';
+    countryMap.innerHTML = mapShapes[countryCode] ? '<path class="map-country-shape" d="' + mapShapes[countryCode] + '"/>' : '';
   }
   renderMap('US');
 
   function phoneDigits(value, countryCode) {
     var digits = String(value || '').replace(/\D/g, '');
-    var max = countryCode === 'BR' ? 11 : countryCode === 'PT' ? 9 : 10;
+    var max = countryCode === 'BR' ? 11 : countryCode === 'PT' ? 9 :
+      countryCode === 'US' || countryCode === 'CA' ? 10 : 16 - code.textContent.trim().length;
     return digits.slice(0, max);
   }
 
