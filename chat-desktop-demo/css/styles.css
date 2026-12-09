@@ -303,10 +303,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .messages:focus-visible { outline-offset: -3px; }
 .messages-inner { padding: 0 clamp(12px, 3%, 56px); display: flex; flex-direction: column; }
 
-:is(.saas2-mode, .saas3-mode) .main {
+:is(.saas2-mode, .saas3-mode) .messages {
   background: #161616 url("../img/chat-wallpaper.png") center / cover no-repeat;
 }
-:is(.saas2-mode, .saas3-mode) .messages { background: transparent; }
 
 .e2e-notice {
   align-self: center; max-width: 470px; margin: 4px 0 8px; background: #1f2020; color: var(--notice-text);
