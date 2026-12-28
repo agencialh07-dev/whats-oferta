@@ -17,9 +17,12 @@
   let simulatedProfiles = 100000 + Math.floor(Math.random() * 20000);
   countLabel.textContent = '+' + numberFormat.format(simulatedProfiles);
   const dayLabel = counter.querySelector('time');
+  let lastWeekday;
   function updateWeekday() {
     const today = weekday.format(new Date());
-    if (dayLabel.textContent !== today) dayLabel.textContent = today;
+    if (lastWeekday === today) return;
+    lastWeekday = today;
+    dayLabel.textContent = today;
   }
   updateWeekday();
   document.addEventListener('visibilitychange', updateWeekday);
@@ -55,7 +58,7 @@
   function draw(){
    ctx.clearRect(0,0,c.width,c.height);
    cols.forEach(([head,s,k],i)=>{
-   cols[i][0]=(head+s*2)%(c.height+300);
+   cols[i][0]=(head+s*3)%(c.height+300);
    for(let y=12;y<c.height;y+=13){
    let d=head-y;
    ctx.fillStyle='rgba(63,237,148,'+(.012+.032*k+(d>=0&&d<190?k*k*.36*(1-d/190)**3:0))+')';
