@@ -12,8 +12,8 @@
   var analyze = document.getElementById('analyze');
   const counter = document.getElementById('profile-count');
   const countLabel = counter.querySelector('b');
-  const weekday = new Intl.DateTimeFormat('pt-BR', {weekday:'long'});
-  const numberFormat = new Intl.NumberFormat('pt-BR');
+  const weekday = new Intl.DateTimeFormat('en-US', {weekday:'long'});
+  const numberFormat = new Intl.NumberFormat('en-US');
   let simulatedProfiles = 107123;
   const dayLabel = counter.querySelector('time');
   function updateWeekday() {
@@ -118,10 +118,10 @@
     var regions = Object.entries(window.regionCallingCodes).flatMap(function (entry) {
       var dial = '+' + entry[0];
       return entry[1].split(' ').map(function (id) {
-        var name = portugueseRegions.of(id);
+        var name = englishRegions.of(id);
         var option = new Option(name + ' (' + dial + ')', id);
         option.dataset.code = dial;
-        return { option: option, name: name, search: normalizeRegionSearch(name + ' ' + englishRegions.of(id)) };
+        return { option: option, name: name, search: normalizeRegionSearch(name + ' ' + portugueseRegions.of(id)) };
       });
     }).sort(function (a, b) { return a.name.localeCompare(b.name, 'en'); });
 
@@ -172,7 +172,7 @@
         var empty = document.createElement('div');
         empty.setAttribute('role', 'option');
         empty.setAttribute('aria-disabled', 'true');
-        empty.textContent = 'Nenhuma região encontrada';
+        empty.textContent = 'No regions found';
         options.push(empty);
       }
       regionResults.replaceChildren.apply(regionResults, options);
@@ -304,7 +304,7 @@
     var option = country.options[country.selectedIndex];
     code.textContent = option.dataset.code;
 
-    phone.placeholder = country.value === 'US' || country.value === 'CA' ? '(201) 555-0123' : country.value === 'BR' ? '(11) 99999-9999' : 'Número de telefone';
+    phone.placeholder = country.value === 'US' || country.value === 'CA' ? '(201) 555-0123' : country.value === 'BR' ? '(11) 99999-9999' : 'Phone number';
     phone.value = formatPhone(phone.value, country.value);
     renderMap(country.value);
     lockedMap.setAttribute('aria-label', 'Blurred map preview for ' + option.textContent.replace(/\s+\(\+\d+\)$/, ''));
@@ -319,7 +319,7 @@
     event.preventDefault();
     var digits = phone.value.replace(/\D/g, '');
     if (digits.length < 7) {
-      phone.setCustomValidity('Digite um número de telefone válido.');
+      phone.setCustomValidity('Enter a valid phone number.');
       phone.reportValidity();
       phone.setCustomValidity('');
       return;
@@ -337,7 +337,7 @@
   });
 
   function runPreparation() {
-    const steps = ['Contatos', 'Conversas', 'Mensagens de voz', 'Imagens'];
+    const steps = ['Contacts', 'Chats', 'Voice messages', 'Images'];
     const ends = [19, 56, 74, 100];
     const rows = steps.map(function (name) {
       const row = document.createElement('li');
@@ -347,7 +347,7 @@
     });
     const start = performance.now();
     const heading = load.querySelector('h2');
-    const completed = 'Concluído';
+    const completed = 'Completed';
     const countdown = load.querySelector('.meter i');
     let previousStep;
     function tick() {
@@ -357,25 +357,25 @@
       load.querySelector('progress').value = progress;
       load.querySelector('.meter b').textContent = progress + '%';
       const remaining = progress === 100
-        ? completed : Math.ceil((10000 - elapsed) / 1000) + ' s restantes';
+        ? completed : Math.ceil((10000 - elapsed) / 1000) + ' s remaining';
       if (countdown.textContent !== remaining) countdown.textContent = remaining;
       if (current !== previousStep) {
         previousStep = current;
-        heading.textContent = current < 0 ? completed : 'Carregando ' + steps[current].toLowerCase();
+        heading.textContent = current < 0 ? completed : 'Loading ' + steps[current].toLowerCase();
         rows.forEach(function (row, i) {
           const done = progress >= ends[i];
           const state = done ? 'done' : current === i ? 'active' : '';
           const label = row.querySelector('i');
           if (row.className === state && label.textContent) return;
           row.className = state;
-          label.textContent = done ? completed : current === i ? 'Carregando' : 'Aguardando';
+          label.textContent = done ? completed : current === i ? 'Loading' : 'Waiting';
         });
       }
       if (progress < 100) {
         setTimeout(tick, 100);
       } else {
         unlock.disabled = false;
-        unlock.textContent = 'Desbloquear acesso ao WhatsApp';
+        unlock.textContent = 'Unlock WhatsApp Access';
       }
     }
     tick();

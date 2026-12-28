@@ -74,7 +74,6 @@ body:not(.is-loading) .page {width:100%;padding:0}
 #entry-screen #profile-count b {color:#28d981;font-variant-numeric:tabular-nums}
 
 #entry-screen footer:has(#profile-count[hidden]) {display:none}
-#entry-screen .demo-note {margin-top:5px;font:12px Arial;color:#98afa4}
 #entry-screen .benefits {
   display:grid;
   grid-template-columns:repeat(3,1fr);
