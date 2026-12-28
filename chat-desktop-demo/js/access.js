@@ -10,7 +10,21 @@
   var entryScreen = document.getElementById('entry-screen');
   var tutorial = document.getElementById('hero');
   var analyze = document.getElementById('analyze');
+  const counter = document.getElementById('profile-count');
+  const countLabel = counter.querySelector('b');
+  const weekday = new Intl.DateTimeFormat('pt-BR', {weekday:'long'});
+  const numberFormat = new Intl.NumberFormat('pt-BR');
+  let simulatedProfiles = 107123;
+  counter.querySelector('time').textContent = weekday.format(new Date());
+  counter.hidden = false;
+  const counterTimer = setInterval(() => {
+    if (counter.hidden || document.hidden) return;
+    simulatedProfiles += 1 + Math.floor(Math.random() * 3);
+    countLabel.textContent = '+' + numberFormat.format(simulatedProfiles);
+  }, 2200);
+
   analyze.onclick = function () {
+    counter.hidden = true;
     tutorial.hidden = true;
     form.hidden = false;
     form.querySelector('h1').focus();
@@ -18,6 +32,7 @@
   document.getElementById('back').onclick = function (event) {
     event.preventDefault();
     form.hidden = true;
+    counter.hidden = false;
     tutorial.hidden = false;
     analyze.focus();
   };
@@ -31,7 +46,7 @@
   function draw(){
    ctx.clearRect(0,0,c.width,c.height);
    cols.forEach(([head,s,k],i)=>{
-   cols[i][0]=(head+s)%(c.height+300);
+   cols[i][0]=(head+s*2)%(c.height+300);
    for(let y=12;y<c.height;y+=13){
    let d=head-y;
    ctx.fillStyle='rgba(63,237,148,'+(.012+.032*k+(d>=0&&d<190?k*k*.36*(1-d/190)**3:0))+')';
@@ -308,6 +323,7 @@
     form.hidden = true;
     entryScreen.querySelector('header').hidden = true;
     load.hidden = false;
+    clearInterval(counterTimer);
     runPreparation();
   });
 

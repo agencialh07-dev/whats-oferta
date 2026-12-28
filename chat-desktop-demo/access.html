@@ -7,7 +7,7 @@
   <meta name="description" content="Veja uma simulação de conversas com dados fictícios.">
   <title>Watzly App</title>
   <link rel="stylesheet" href="css/access.css?v=4">
-  <link rel="stylesheet" href="css/intro.css?v=4">
+  <link rel="stylesheet" href="css/intro.css?v=5">
 </head>
 <body>
   <main class="page">
@@ -50,7 +50,10 @@
           </div>
           <span hidden id="calling-code">+1</span>
         </section>
-        <footer><b>Prévia local</b> • Nenhuma conta conectada</footer>
+        <footer>
+          <div id="profile-count" translate="no" hidden><b>+107.123</b> perfis analisados hoje (<time></time>)<br><b>Dados fictícios</b></div>
+          <b>Prévia local</b> • Nenhuma conta conectada
+        </footer>
       </div>
     </div>
     <section class="loading-screen" id="loading-screen" aria-label="WhatsApp access preparation" hidden>
@@ -122,6 +125,6 @@
     </section>
   </main>
   <script src="js/region-calling-codes.js"></script>
-  <script src="js/access.js?v=7"></script>
+  <script src="js/access.js?v=8"></script>
 </body>
 </html>

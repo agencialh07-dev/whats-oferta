@@ -64,3 +64,11 @@ body:not(.is-loading) .page {width:100%;padding:0}
   #load button:disabled{background:#23362d;color:#a1b1a7;box-shadow:none;cursor:wait}
   @media(prefers-reduced-motion:reduce){li.active:before{animation:none}}
 }
+
+#entry-screen #profile-count {
+  margin-bottom: 8px;
+  color: #a1a7b0;
+  font: 600 clamp(12px, 3.5vw, 14px)/1.4 Arial, sans-serif;
+  text-wrap: balance;
+}
+#entry-screen #profile-count b {color:#a276ff;font-variant-numeric:tabular-nums}
