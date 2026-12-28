@@ -329,6 +329,11 @@
   const photo=document.querySelector('.unlocked-avatar');
   const mark=document.querySelector('.avatar-ready-mark');
   const photoResult=document.getElementById('photo-result');
+  function showPhotoStatus(message=''){
+    if(!photoResult)return;
+    photoResult.textContent=message;
+    photoResult.hidden=!message;
+  }
   let timer, request, photoUrl;
   function refreshPhoto(authorized=false){
     clearTimeout(timer);
@@ -337,13 +342,13 @@
     photo.style.backgroundImage='';
     photo.style.filter='';
     mark.hidden=true;
-    photoResult.textContent='No real messages or location data are accessed.';
+    showPhotoStatus();
     const number=phone.value.replace(/\D/g,'');
     if(!authorized||number.length<6)return;
     const payload={country:country.value,number,consent:true};
     timer=setTimeout(async function(){
       const controller=request=new AbortController();
-      photoResult.textContent='Loading profile photo…';
+      showPhotoStatus();
       try{
         const response=await fetch('/api/foto/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
         if(controller.signal.aborted)return;
@@ -355,8 +360,8 @@
         photo.style.backgroundSize='cover';
         photo.style.filter='none';
         mark.hidden=false;
-        photoResult.textContent='Public profile photo only. All game results are fictional.';
-      }catch{if(!controller.signal.aborted)photoResult.textContent='Profile photo unavailable.'}
+        showPhotoStatus();
+      }catch{if(!controller.signal.aborted)showPhotoStatus('Profile photo unavailable.')}
     },0);
   }
 
