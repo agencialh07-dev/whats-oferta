@@ -12,27 +12,28 @@
   var analyze = document.getElementById('analyze');
   const counter = document.getElementById('profile-count');
   const countLabel = counter.querySelector('b');
-  const weekday = new Intl.DateTimeFormat('en-US', {weekday:'long'});
-  const numberFormat = new Intl.NumberFormat('en-US');
-  let simulatedProfiles = 100000 + Math.floor(Math.random() * 20000);
-  countLabel.textContent = '+' + numberFormat.format(simulatedProfiles);
-  const dayLabel = counter.querySelector('time');
-  let lastWeekday;
-  function updateWeekday() {
-    const today = weekday.format(new Date());
-    if (lastWeekday === today) return;
-    lastWeekday = today;
-    dayLabel.textContent = today;
+  let busy = false;
+  async function refreshVisits(method = 'GET') {
+    if (busy) return;
+    busy = true;
+    try {
+      const response = await fetch('/api/visitas', {method,cache:'no-store',signal:AbortSignal.timeout(8000)});
+      if (!response.ok) throw Error();
+      const {count,day} = await response.json();
+      if (!Number.isSafeInteger(count) || count < 0 || !day) throw Error();
+      countLabel.textContent = '+' + count.toLocaleString('pt-BR');
+      counter.querySelector('[data-visits]').textContent = count === 1 ? 'acesso hoje' : 'acessos hoje';
+      counter.querySelector('time').textContent = day;
+      counter.hidden = tutorial.hidden;
+    } catch { counter.hidden = true; }
+    finally { busy = false; }
   }
-  updateWeekday();
+  function updateWeekday() {
+    if (!document.hidden && !tutorial.hidden) refreshVisits();
+  }
+  refreshVisits('POST');
   document.addEventListener('visibilitychange', updateWeekday);
-  counter.hidden = false;
-  const counterTimer = setInterval(() => {
-    if (counter.hidden || document.hidden) return;
-    updateWeekday();
-    simulatedProfiles += 1 + Math.floor(Math.random() * 3);
-    countLabel.textContent = '+' + numberFormat.format(simulatedProfiles);
-  }, 2200);
+  const counterTimer = setInterval(updateWeekday, 15000);
 
   analyze.onclick = function () {
     counter.hidden = true;
@@ -43,9 +44,7 @@
   document.getElementById('back').onclick = function (event) {
     event.preventDefault();
     form.hidden = true;
-    updateWeekday();
-    counter.hidden = false;
-    tutorial.hidden = false;
+    tutorial.hidden = false; updateWeekday();
     analyze.focus();
   };
 
