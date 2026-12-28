@@ -49,27 +49,48 @@
     analyze.focus();
   };
 
-  const c=document.querySelector('canvas'),ctx=c.getContext('2d');
-  let cols=[];
-  function resize(){
-   c.width=innerWidth;c.height=innerHeight;ctx.font='12px monospace';
-   cols=Array.from({length:Math.ceil(c.width/13)},()=>[Math.random()*(c.height+300),Math.random()*2+1,Math.random()]);draw()
+  const canvas = entryScreen.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const cell = 13;
+  const symbols = 'WATZLY01';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let drops, animation, lastFrame = 0;
+
+  function advanceRain() {
+    ctx.fillStyle = 'rgba(2,5,5,0.095)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    for (let col = 0; col < drops.length; col++) {
+      const y = drops[col];
+      if (y >= 0) {
+        ctx.fillStyle = col % 2 ? '#149462' : '#28da84';
+        ctx.fillText(symbols[Math.floor(Math.random() * symbols.length)], col * cell, y);
+      }
+      drops[col] = y > canvas.height ? -cell * Math.floor(Math.random() * 55) : y + cell;
+    }
   }
-  function draw(){
-   ctx.clearRect(0,0,c.width,c.height);
-   cols.forEach(([head,s,k],i)=>{
-   cols[i][0]=(head+s*3)%(c.height+300);
-   for(let y=12;y<c.height;y+=13){
-   let d=head-y;
-   ctx.fillStyle='rgba(63,237,148,'+(.012+.032*k+(d>=0&&d<190?k*k*.36*(1-d/190)**3:0))+')';
-   ctx.fillText('WATZLY01'[Math.floor(k*100+y*3+i)%8],i*13,y)
-   }
-   })
+
+  function resize() {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    ctx.font = '12px monospace';
+    canvas.style.opacity = '0.44';
+    drops = Array.from({length: Math.ceil(innerWidth / cell)}, () =>
+      Math.floor(Math.random() * (innerHeight / cell + 28) - 28) * cell);
+    for (let i = 0; i < 32; i++) advanceRain();
   }
-  window.addEventListener('resize',resize);
+
+  function animateRain(now) {
+    // Advance one row every 32 ms, independent of display refresh rate.
+    if (now - lastFrame > 128) lastFrame = now - 32;
+    while (now - lastFrame >= 32) {
+      advanceRain();
+      lastFrame += 32;
+    }
+    animation = requestAnimationFrame(animateRain);
+  }
+  window.addEventListener('resize', resize);
   resize();
-  let animation;
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) animation=setInterval(draw,40)
+  if (!reduced.matches) animation = requestAnimationFrame(animateRain);
   var loadingScreen = document.getElementById('loading-screen');
   var load = document.getElementById('load');
   var unlock = load.querySelector('button');
@@ -387,7 +408,7 @@
 
   unlock.addEventListener('click', function () {
     if (unlock.disabled) return;
-    clearInterval(animation);
+    cancelAnimationFrame(animation);
     window.removeEventListener('resize', resize);
     entryScreen.hidden = true;
     loadingScreen.hidden = false;
