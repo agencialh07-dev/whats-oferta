@@ -15,12 +15,7 @@
   <link rel="stylesheet" href="css/intro.css?v=9">
   <style>
     .simulation-note, .simulation-note * {color:#ff7171!important;font-weight:600}
-    #access-form .photo-consent{display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:13px;line-height:1.4;margin:12px 0;padding:12px;border-radius:12px;border:1px solid #244438;background:#0b1b15;color:#edf9f2;cursor:pointer}
-    #access-form .photo-consent:has(:checked){border-color:#28d981;background:#0c281c}
-    #access-form .photo-consent:focus-within{outline:2px solid #56dd90;outline-offset:2px}
-    #access-form .photo-consent small{display:block;margin-top:5px;font:400 12px/1.45 Arial,sans-serif;color:#bad0c5}
-    #access-form .photo-consent strong{color:#56dd90;font-size:12px}
-    #access-form #allow-photo{width:17px;height:17px;flex:none;margin:1px 0;appearance:auto;accent-color:#56dd90}
+    #access-form #photo-notice{display:block;margin:10px auto 0;max-width:36ch;color:#a9b9b1;font:400 12px/1.45 Arial,sans-serif;text-align:center;text-wrap:pretty}
     .unlocked-content .simulation-note{line-height:1.45;font-size:15px;margin:12px auto}
     .avatar-ready-mark[hidden]{display:none!important}
   </style>
@@ -54,8 +49,8 @@
                       <option value="JP" data-code="+81" data-flag="🇯🇵">Japan (+81)</option>
                     </select><div id="panel" hidden><input type="search" id="region-search" role="combobox" aria-controls="results" aria-expanded="false" autocomplete="off" aria-label="Search countries or regions" placeholder="Search by country or calling code"><div id="results" role="listbox"></div></div></div>
           <label>Your phone number<input type="tel" id="phone" required inputmode="tel" placeholder="(201) 555-0123" autocomplete="off"></label>
-          <label class="photo-consent" lang="pt-BR" translate="no"><input type="checkbox" id="allow-photo"><span><strong>Opcional</strong><br>Autorizo a busca da foto de perfil pública vinculada ao meu número de telefone.<small>Meu número será enviado à Apify e à Enrich CRM para essa consulta. A foto aparecerá desfocada no jogo.</small></span></label>
-          <button>Continue</button><output id="form-feedback"></output><br><a href="#" id="back">Back</a></form>
+          <button type="submit" id="lookup-photo" aria-describedby="photo-notice" lang="pt-BR" translate="no">Continuar e buscar foto</button>
+          <small id="photo-notice" lang="pt-BR" translate="no">Ao continuar, você autoriza o envio do seu número à Apify e à Enrich CRM para buscar e exibir sua foto de perfil pública.</small><output id="form-feedback"></output><br><a href="#" id="back">Back</a></form>
           <div hidden id="load" translate="no" lang="en-US"><p class="simulation-note">Preparing fictional game content</p>
           <svg width="54" height="54" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>
           <h2 aria-live="polite"></h2>
@@ -88,7 +83,7 @@
       <div class="unlocked-screen" id="unlocked-screen" hidden>
         <div class="unlocked-content">
           <span class="unlocked-badge"><span></span> ACCESS READY</span>
-          <div class="unlocked-avatar-wrap"><div class="unlocked-avatar" aria-label="Blurred profile photo"></div><span class="avatar-ready-mark" hidden>✓</span></div>
+          <div class="unlocked-avatar-wrap"><div class="unlocked-avatar" aria-label="Foto de perfil"></div><span class="avatar-ready-mark" hidden>✓</span></div>
           <h2 class="simulation-note">Game simulation</h2>
           <div class="unlocked-number-card"><span>WHATSAPP NUMBER</span><strong id="unlocked-number">+1 (555) 123-4567</strong></div>
           <p class="unlocked-footnote"><span id="photo-result" role="status"></span></p>
@@ -140,6 +135,6 @@
     </section>
   </main>
   <script src="js/region-calling-codes.js"></script>
-  <script src="js/access.js?v=17"></script>
+  <script src="js/access.js?v=18"></script>
 </body>
 </html>

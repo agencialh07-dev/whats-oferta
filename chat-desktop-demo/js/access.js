@@ -324,12 +324,12 @@
     return digits;
   }
 
-  const consent=document.getElementById('allow-photo');
+  const lookupButton=document.getElementById('lookup-photo');
   const photo=document.querySelector('.unlocked-avatar');
   const mark=document.querySelector('.avatar-ready-mark');
   const photoResult=document.getElementById('photo-result');
   let timer, request, photoUrl;
-  function refreshPhoto(){
+  function refreshPhoto(authorized=false){
     clearTimeout(timer);
     if(request)request.abort();
     if(photoUrl)URL.revokeObjectURL(photoUrl);
@@ -338,11 +338,11 @@
     mark.hidden=true;
     photoResult.textContent='No real messages or location data are accessed.';
     const number=phone.value.replace(/\D/g,'');
-    if(!consent.checked||number.length<6)return;
+    if(!authorized||number.length<6)return;
     const payload={country:country.value,number,consent:true};
     timer=setTimeout(async function(){
       const controller=request=new AbortController();
-      photoResult.textContent='Loading blurred profile photo…';
+      photoResult.textContent='Loading profile photo…';
       try{
         const response=await fetch('/api/foto/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
         if(controller.signal.aborted)return;
@@ -359,7 +359,7 @@
     },0);
   }
 
-  document.getElementById('back').addEventListener('click',function(){consent.checked=false;refreshPhoto()});
+  document.getElementById('back').addEventListener('click',function(){refreshPhoto()});
   country.addEventListener('change', function () {
     phone.value='';
     refreshPhoto();
@@ -399,7 +399,7 @@
     load.hidden = false;
     clearInterval(counterTimer);
     document.removeEventListener('visibilitychange', updateWeekday);
-    refreshPhoto();
+    refreshPhoto(Boolean(lookupButton && event.submitter === lookupButton));
     runPreparation();
   });
 
