@@ -69,8 +69,9 @@ body:not(.is-loading) .page {width:100%;padding:0}
   margin-bottom: 8px;
   color: #a1a7b0;
   font: 600 clamp(12px, 3.5vw, 14px)/1.4 Arial, sans-serif;
-  text-wrap: balance;
+  display:block;white-space:nowrap;text-align:center;
 }
+#entry-screen #profile-count * {display:inline;white-space:inherit;font:inherit}
 #entry-screen #profile-count b {color:#28d981;font-variant-numeric:tabular-nums}
 
 #entry-screen footer:has(#profile-count[hidden]) {display:none}
