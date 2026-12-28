@@ -322,21 +322,30 @@
     });
     const start = performance.now();
     const heading = load.querySelector('h2');
+    const completed = 'Concluído';
+    const countdown = load.querySelector('.meter i');
+    let previousStep;
     function tick() {
       const elapsed = performance.now() - start;
       const progress = Math.min(100, Math.floor(elapsed / 100));
       const current = ends.findIndex(end => progress < end);
       load.querySelector('progress').value = progress;
       load.querySelector('.meter b').textContent = progress + '%';
-      load.querySelector('.meter i').textContent = progress === 100
-        ? 'Concluído' : Math.ceil((10000 - elapsed) / 1000) + ' s restantes';
-      const title = current < 0 ? 'Etapa concluída' : 'Carregando ' + steps[current].toLowerCase();
-      if (heading.textContent !== title) heading.textContent = title;
-      rows.forEach(function (row, i) {
-        const done = progress >= ends[i];
-        row.className = done ? 'done' : current === i ? 'active' : '';
-        row.querySelector('i').textContent = done ? 'Concluído' : current === i ? 'Carregando' : 'Aguardando';
-      });
+      const remaining = progress === 100
+        ? completed : Math.ceil((10000 - elapsed) / 1000) + ' s restantes';
+      if (countdown.textContent !== remaining) countdown.textContent = remaining;
+      if (current !== previousStep) {
+        previousStep = current;
+        heading.textContent = current < 0 ? completed : 'Carregando ' + steps[current].toLowerCase();
+        rows.forEach(function (row, i) {
+          const done = progress >= ends[i];
+          const state = done ? 'done' : current === i ? 'active' : '';
+          const label = row.querySelector('i');
+          if (row.className === state && label.textContent) return;
+          row.className = state;
+          label.textContent = done ? completed : current === i ? 'Carregando' : 'Aguardando';
+        });
+      }
       if (progress < 100) {
         setTimeout(tick, 100);
       } else {

@@ -41,7 +41,10 @@ body:not(.is-loading) .page {width:100%;padding:0}
 
 @keyframes preview-spin {to{transform:rotate(360deg)}}
 #entry-screen {
-  #load h2{font-size:23px;letter-spacing:-.7px;margin:12px 0 22px}
+  #load h2{font-size:clamp(18px,5.35vw,23px);line-height:1.2;min-height:1.2em;letter-spacing:-.7px;margin:12px 0 22px}
+  @media(max-width:359px){#load h2{min-height:2.4em;display:grid;align-items:center}}
+  #load i{white-space:nowrap;flex-shrink:0}
+  #load li::before{flex:none;box-sizing:border-box;width:12px;height:12px}
   #load p{font-size:14px;line-height:20px;margin-bottom:22px}
   #load small{letter-spacing:1.6px;color:#28d981;margin:18px 0 0}
   #load svg{width:54px;height:54px;box-sizing:border-box;padding:13px;border-radius:16px;border:1px solid #397753;background:#193827;color:#88edac}

@@ -7,7 +7,7 @@
   <meta name="description" content="Veja uma simulação de conversas com dados fictícios.">
   <title>Watzly App</title>
   <link rel="stylesheet" href="css/access.css?v=4">
-  <link rel="stylesheet" href="css/intro.css?v=3">
+  <link rel="stylesheet" href="css/intro.css?v=4">
 </head>
 <body>
   <main class="page">
@@ -40,7 +40,7 @@
                     </select><div id="panel" hidden><input type="search" id="region-search" role="combobox" aria-controls="results" aria-expanded="false" autocomplete="off" aria-label="Pesquisar país ou região" placeholder="Pesquisar por país ou DDI"><div id="results" role="listbox"></div></div></div>
           <label>Seu número de telefone<input type="tel" id="phone" required inputmode="tel" placeholder="(201) 555-0123" autocomplete="off"></label>
           <button>Continuar</button><output id="form-feedback"></output><br><a href="#" id="back">Voltar</a></form>
-          <div hidden id="load">
+          <div hidden id="load" translate="no" lang="pt-BR">
           <svg width="54" height="54" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>
           <h2 aria-live="polite"></h2>
 
@@ -122,6 +122,6 @@
     </section>
   </main>
   <script src="js/region-calling-codes.js"></script>
-  <script src="js/access.js?v=6"></script>
+  <script src="js/access.js?v=7"></script>
 </body>
 </html>
