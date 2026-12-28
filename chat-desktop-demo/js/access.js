@@ -337,7 +337,7 @@
     photo.style.backgroundImage='';
     photo.style.filter='';
     mark.hidden=true;
-    photoResult.textContent='No real messages or location data are accessed.';
+    photoResult.textContent='No photo requested. Select the photo permission on the phone form to include your photo.';
     const number=phone.value.replace(/\D/g,'');
     if(!consent.checked||number.length<6)return;
     const payload={country:country.value,number,consent:true};
@@ -347,6 +347,9 @@
       try{
         const response=await fetch('/api/foto/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
         if(controller.signal.aborted)return;
+        if(response.status===204){photoResult.textContent='No public photo was available for this number.';return}
+        if(response.status===422){photoResult.textContent='Check the selected country and phone number.';return}
+        if(response.status===429){photoResult.textContent='Photo lookup limit reached. Try again later.';return}
         if(response.status!==200||response.headers.get('Content-Type')!=='image/jpeg')throw Error();
         const blob=await response.blob();
         if(controller.signal.aborted)return;
@@ -363,6 +366,7 @@
   document.getElementById('back').addEventListener('click',function(){consent.checked=false;refreshPhoto()});
   country.addEventListener('change', function () {
     phone.value='';
+    phone.setCustomValidity('');
     refreshPhoto();
     var option = country.options[country.selectedIndex];
     code.textContent = option.dataset.code;
@@ -374,10 +378,20 @@
   });
 
   phone.addEventListener('input', function () {
-    if(phone.value.trim().startsWith('+')){
-      if(!phone.value.trim().startsWith(code.textContent.trim())){phone.value='';refreshPhoto();return}
-      phone.value=phone.value.trim().slice(code.textContent.trim().length);
+    const rawDigits=phone.value.replace(/\D/g,'');
+    const dial=code.textContent.replace(/\D/g,'');
+    const maxLocal={BR:11,US:10,CA:10,PT:9}[country.value];
+    if(phone.value.trim().startsWith('+')||rawDigits.startsWith('00')){
+      const international=phone.value.trim().startsWith('+')?rawDigits:rawDigits.slice(2);
+      if(!international.startsWith(dial)){
+        phone.setCustomValidity('Choose the country matching the international prefix.');
+        return;
+      }
+      phone.value=international.slice(dial.length);
+    }else if(maxLocal&&rawDigits.startsWith(dial)&&rawDigits.length>maxLocal&&rawDigits.length<=maxLocal+dial.length){
+      phone.value=rawDigits.slice(dial.length);
     }
+    phone.setCustomValidity('');
     phone.value = formatPhone(phone.value, country.value);
     feedback.classList.remove('show');
   });
