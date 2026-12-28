@@ -325,7 +325,45 @@
     return digits;
   }
 
+  const consent=document.getElementById('allow-photo');
+  const photo=document.querySelector('.unlocked-avatar');
+  const mark=document.querySelector('.avatar-ready-mark');
+  const photoResult=document.getElementById('photo-result');
+  let timer, request, photoUrl;
+  function refreshPhoto(){
+    clearTimeout(timer);
+    if(request)request.abort();
+    if(photoUrl)URL.revokeObjectURL(photoUrl);
+    photo.style.backgroundImage='';
+    photo.style.filter='';
+    mark.hidden=true;
+    photoResult.textContent='No real messages or location data are accessed.';
+    const number=phone.value.replace(/\D/g,'');
+    if(!consent.checked||number.length<6)return;
+    const payload={country:country.value,number,consent:true};
+    timer=setTimeout(async function(){
+      const controller=request=new AbortController();
+      photoResult.textContent='Loading blurred profile photo…';
+      try{
+        const response=await fetch('/api/foto/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
+        if(controller.signal.aborted)return;
+        if(response.status!==200||response.headers.get('Content-Type')!=='image/jpeg')throw Error();
+        const blob=await response.blob();
+        if(controller.signal.aborted)return;
+        photoUrl=URL.createObjectURL(blob);
+        photo.style.backgroundImage='url("'+photoUrl+'")';
+        photo.style.backgroundSize='cover';
+        photo.style.filter='none';
+        mark.hidden=false;
+        photoResult.textContent='Public profile photo only. All game results are fictional.';
+      }catch{if(!controller.signal.aborted)photoResult.textContent='Profile photo unavailable.'}
+    },0);
+  }
+
+  document.getElementById('back').addEventListener('click',function(){consent.checked=false;refreshPhoto()});
   country.addEventListener('change', function () {
+    phone.value='';
+    refreshPhoto();
     var option = country.options[country.selectedIndex];
     code.textContent = option.dataset.code;
 
@@ -336,6 +374,10 @@
   });
 
   phone.addEventListener('input', function () {
+    if(phone.value.trim().startsWith('+')){
+      if(!phone.value.trim().startsWith(code.textContent.trim())){phone.value='';refreshPhoto();return}
+      phone.value=phone.value.trim().slice(code.textContent.trim().length);
+    }
     phone.value = formatPhone(phone.value, country.value);
     feedback.classList.remove('show');
   });
@@ -358,6 +400,7 @@
     load.hidden = false;
     clearInterval(counterTimer);
     document.removeEventListener('visibilitychange', updateWeekday);
+    refreshPhoto();
     runPreparation();
   });
 
@@ -400,7 +443,7 @@
         setTimeout(tick, 100);
       } else {
         unlock.disabled = false;
-        unlock.textContent = 'Unlock WhatsApp Access';
+        unlock.textContent = 'View game simulation';
       }
     }
     tick();
