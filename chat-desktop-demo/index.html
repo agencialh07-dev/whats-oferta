@@ -1,39 +1,51 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1110">
-  <meta name="description" content="Enter your phone number to start accessing WhatsApp.">
-  <title>Spy</title>
+  <meta name="description" content="Veja uma simulação de conversas com dados fictícios.">
+  <title>Watzly App</title>
   <link rel="stylesheet" href="css/access.css?v=4">
   <script>
     window.pixelId = "6b0250fe0ed5b95415370730";
   </script>
   <script src="https://cdn.utmify.com.br/scripts/pixel/pixel.js" async defer></script>
   <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
+  <link rel="stylesheet" href="css/intro.css">
 </head>
 <body>
   <main class="page">
-    <section class="hero" id="entry-screen" aria-labelledby="page-title">
-      <div class="eyebrow"><span class="status-dot"></span> WHATSAPP CONNECTION</div>
-      <h1 id="page-title">Spy</h1>
-      <p class="subtitle">Enter your phone number to get started with WhatsApp.</p>
-
-      <form class="access-card" id="access-form">
-        <div class="card-heading">
-          <span class="step-tag">STEP 01</span>
-          <span class="secure-note"><span aria-hidden="true">◈</span> Secure connection</span>
+    <section id="entry-screen">
+      <canvas aria-hidden="true"></canvas>
+      <div class="intro-card">
+        <div class="wordmark" aria-label="Watzly App">
+          <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+            <path fill="#087d50" stroke="white" stroke-width="2" d="M3 29l2-7A14 14 0 1 1 10 28Z"/>
+            <path fill="white" d="M10 9q-4 4 3 11t11 2l-1-2-4-2-2 2q-4-2-5-5l2-2-2-4Z"/>
+          </svg>
+          <i>WATZLY</i> <b>APP</b>
         </div>
-        <label for="country">Country or region</label>
+        <div class="tutorial">
+          <h1>O que seu <em>Cônjuge</em> faz quando está no WhatsApp?</h1>
+          <p>Veja como seria analisar as conversas de <em>qualquer pessoa</em> no WhatsApp com dados fictícios.</p>
+          <button type="button" id="analyze">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            Analisar Agora
+          </button>
+          <div class="benefits"><span>🔒︎ 100% Local</span><span>⚿ Sem Senha</span><span>✓ Teste Grátis</span></div>
+        </div>
+        <form id="access-form" hidden>
+          <h2 tabindex="-1">Adicione o número desejado</h2>
+          <label for="country">País ou região</label>
         <div class="country-wrap">
           <span id="country-flag" aria-hidden="true">🇺🇸</span>
-          <input class="region-search" id="region-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="region-results" autocomplete="off" placeholder="Search by name or code" hidden>
+          <input class="region-search" id="region-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="region-results" autocomplete="off" placeholder="Buscar por nome ou código" hidden>
           <div class="region-results" id="region-results" role="listbox" aria-label="Countries and regions" hidden></div>
           <select id="country" name="country" autocomplete="country">
-            <option value="US" data-code="+1" data-flag="🇺🇸" selected>United States (+1)</option>
+            <option value="US" data-code="+1" data-flag="🇺🇸" selected>Estados Unidos (+1)</option>
             <option value="CA" data-code="+1" data-flag="🇨🇦">Canada (+1)</option>
-            <option value="BR" data-code="+55" data-flag="🇧🇷">Brazil (+55)</option>
+            <option value="BR" data-code="+55" data-flag="🇧🇷">Brasil (+55)</option>
             <option value="PT" data-code="+351" data-flag="🇵🇹">Portugal (+351)</option>
             <option value="GB" data-code="+44" data-flag="🇬🇧">United Kingdom (+44)</option>
             <option value="AR" data-code="+54" data-flag="🇦🇷">Argentina (+54)</option>
@@ -46,31 +58,19 @@
           </select>
           <span class="select-chevron" aria-hidden="true">⌄</span>
         </div>
-        <label for="phone">Phone number</label>
+        <label for="phone">Seu número de telefone</label>
         <div class="phone-field">
           <span class="calling-code" id="calling-code">+1</span>
           <span class="field-divider" aria-hidden="true"></span>
-          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(555) 123-4567" required>
+          <input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(201) 555-0123" required>
         </div>
-        <button class="start-button" type="submit">Start connection <span aria-hidden="true">→</span></button>
-        <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
-      </form>
-    </section>
-
-    <section class="tutorial" aria-labelledby="tutorial-title">
-      <div class="tutorial-heading">
-        <div><span class="section-kicker">IT'S THAT SIMPLE</span><h2 id="tutorial-title">Get started in three steps</h2></div>
-        <span class="tutorial-caption">Takes less than a minute</span>
-      </div>
-      <div class="steps">
-        <article class="step-card"><span class="step-number">01</span><div class="step-icon" aria-hidden="true">▤</div><h3>Enter the number</h3><p>Choose your country and enter your account phone number.</p></article>
-        <article class="step-card"><span class="step-number">02</span><div class="step-icon" aria-hidden="true">↗</div><h3>Start access</h3><p>We'll get your WhatsApp connection ready.</p></article>
-        <article class="step-card"><span class="step-number">03</span><div class="step-icon" aria-hidden="true">✦</div><h3>View the conversations</h3><p>Continue to see the conversations available to you.</p></article>
+        <button type="submit">Continuar</button>
+          <p id="form-feedback" role="status"></p>
+          <button type="button" id="back">Voltar</button>
+        </form>
+        <div class="footer"><strong>Prévia local</strong> • Nenhuma conta conectada</div>
       </div>
     </section>
-
-    <footer class="footer"><span>© 2026 Signal</span></footer>
-
     <section class="loading-screen" id="loading-screen" aria-label="WhatsApp access preparation" hidden>
       <div class="demo-window" aria-hidden="true">
         <aside class="demo-rail"><span class="demo-rail-icon active">▣</span><span class="demo-rail-icon">♧</span><span class="demo-rail-icon">◉</span><span class="demo-rail-icon">⌕</span><span class="demo-rail-icon">♙</span><span class="demo-rail-spacer"></span><span class="demo-rail-icon">▧</span><span class="demo-rail-icon">☼</span><span class="demo-avatar"></span></aside>
@@ -156,6 +156,6 @@
     </section>
   </main>
   <script src="js/region-calling-codes.js"></script>
-  <script src="js/access.js?v=3"></script>
+  <script src="js/access.js?v=4"></script>
 </body>
 </html>

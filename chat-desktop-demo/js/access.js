@@ -9,6 +9,38 @@
   var entryScreen = document.getElementById('entry-screen');
   var tutorial = document.querySelector('.tutorial');
   var footer = document.querySelector('.footer');
+  var analyze = document.getElementById('analyze');
+  analyze.onclick = function () {
+    tutorial.hidden = true;
+    form.hidden = false;
+    form.querySelector('h2').focus();
+  };
+  document.getElementById('back').onclick = function () {
+    form.hidden = true;
+    tutorial.hidden = false;
+    analyze.focus();
+  };
+
+  function drawBackdrop() {
+    var canvas = entryScreen.querySelector('canvas');
+    var ctx = canvas.getContext('2d');
+    if (!ctx || entryScreen.hidden) return;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    ctx.font = 'bold 12px monospace';
+    var symbols = 'WATZLY01';
+    for (var x = 0; x < canvas.width; x += 13) {
+      var head = Math.random() * canvas.height * 3;
+      for (var y = 10; y < canvas.height + 12; y += 13) {
+        var trail = y <= head ? Math.max(0, 1 - (head - y) / 150) : 0;
+        ctx.globalAlpha = .015 + Math.random() * (.045 + .34 * trail);
+        ctx.fillStyle = '#09e98a';
+        ctx.fillText(symbols[Math.floor(Math.random() * symbols.length)], x, y);
+      }
+    }
+  }
+  drawBackdrop();
+  window.addEventListener('resize', drawBackdrop);
   var loadingScreen = document.getElementById('loading-screen');
   var progressFill = document.getElementById('progress-fill');
   var progressBar = document.querySelector('.progress-track');
@@ -67,13 +99,13 @@
     var regions = Object.entries(window.regionCallingCodes).flatMap(function (entry) {
       var dial = '+' + entry[0];
       return entry[1].split(' ').map(function (id) {
-        var name = englishRegions.of(id);
+        var name = portugueseRegions.of(id);
         var option = new Option(name + ' (' + dial + ')', id);
         option.dataset.code = dial;
         option.dataset.flag = String.fromCodePoint.apply(null, Array.from(id, function (letter) {
           return 127397 + letter.charCodeAt(0);
         }));
-        return { option: option, name: name, search: normalizeRegionSearch(name + ' ' + portugueseRegions.of(id)) };
+        return { option: option, name: name, search: normalizeRegionSearch(name + ' ' + englishRegions.of(id)) };
       });
     }).sort(function (a, b) { return a.name.localeCompare(b.name, 'en'); });
 
@@ -248,7 +280,7 @@
     var option = country.options[country.selectedIndex];
     code.textContent = option.dataset.code;
     flag.textContent = option.dataset.flag;
-    phone.placeholder = country.value === 'US' || country.value === 'CA' ? '(555) 123-4567' : country.value === 'BR' ? '(11) 99999-9999' : 'Phone number';
+    phone.placeholder = country.value === 'US' || country.value === 'CA' ? '(201) 555-0123' : country.value === 'BR' ? '(11) 99999-9999' : 'Número de telefone';
     phone.value = formatPhone(phone.value, country.value);
     renderMap(country.value);
     lockedMap.setAttribute('aria-label', 'Blurred map preview for ' + option.textContent.replace(/\s+\(\+\d+\)$/, ''));
@@ -263,7 +295,7 @@
     event.preventDefault();
     var digits = phone.value.replace(/\D/g, '');
     if (digits.length < 7) {
-      phone.setCustomValidity('Enter a valid phone number.');
+      phone.setCustomValidity('Digite um número de telefone válido.');
       phone.reportValidity();
       phone.setCustomValidity('');
       return;
