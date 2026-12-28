@@ -21,8 +21,8 @@
       if (!response.ok) throw Error();
       const {count,day} = await response.json();
       if (!Number.isSafeInteger(count) || count < 0 || !day) throw Error();
-      countLabel.textContent = '+' + count.toLocaleString('pt-BR');
-      counter.querySelector('[data-visits]').textContent = count === 1 ? 'acesso hoje' : 'acessos hoje';
+      countLabel.textContent = '+' + count.toLocaleString('en-US');
+      counter.querySelector('[data-visits]').textContent = count === 1 ? 'visit today' : 'visits today';
       counter.querySelector('time').textContent = day;
       counter.hidden = tutorial.hidden;
     } catch { counter.hidden = true; }

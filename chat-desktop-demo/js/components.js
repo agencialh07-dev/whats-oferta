@@ -157,7 +157,7 @@
       : c.status;
     return '<header class="conv-header" id="conv-header">' +
       '<button class="icon-btn back-btn" id="back-btn" type="button" data-action="back" aria-label="Back to chats">' + icon('back') + '</button>' +
-      '<button class="conv-contact" type="button" data-action="profile" aria-label="Ver perfil de ' + esc(c.name) + '">' +
+      '<button class="conv-contact" type="button" data-action="profile" aria-label="View profile for ' + esc(c.name) + '">' +
         avatar(c.id, 40, c.avatar, profileUnlocked, profileLoading) +
         '<span class="conv-titles"><span class="conv-name">' + esc(c.name) + '</span>' +
         '<span class="conv-status' + (status === 'online' ? ' online' : '') + '">' + esc(status) + '</span></span>' +

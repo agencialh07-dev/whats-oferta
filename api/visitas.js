@@ -7,7 +7,7 @@ module.exports = async function handler(req,res){
   if(!url || !token) return res.status(503).end()
   const now=new Date(),timeZone='America/Sao_Paulo'
   const key='watzly:visitas:'+now.toLocaleDateString('sv-SE',{timeZone})
-  const day=now.toLocaleDateString('pt-BR',{timeZone,weekday:'long'})
+  const day=now.toLocaleDateString('en-US',{timeZone,weekday:'long'})
   const commands=req.method==='POST'?[['INCR',key],['EXPIRE',key,172800]]:[['GET',key]]
   try {
     const r=await fetch(url+'/pipeline',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(commands),signal:AbortSignal.timeout(5000)})
