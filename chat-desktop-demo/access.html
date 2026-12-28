@@ -8,7 +8,7 @@
   <title>Watzly App</title>
   <link rel="stylesheet" href="css/access.css?v=4">
   <link rel="stylesheet" href="css/intro.css?v=9">
-</head>
+<style>#entry-screen #profile-count,#entry-screen #profile-count *{color:#28d981}</style></head>
 <body>
   <main class="page">
     <div id="entry-screen">
@@ -51,7 +51,7 @@
           <span hidden id="calling-code">+1</span>
         </section>
         <footer>
-          <div id="profile-count" translate="yes" hidden><b></b> <span class="demo-label">demo</span> profiles analyzed today (<time></time>)</div>
+          <div id="profile-count" translate="yes" hidden><b></b> <span data-visits>visits today</span> (<time></time>)</div>
         </footer>
       </div>
     </div>
@@ -124,6 +124,6 @@
     </section>
   </main>
   <script src="js/region-calling-codes.js"></script>
-  <script src="js/access.js?v=19"></script>
+  <script src="js/access.js?v=20"></script>
 </body>
 </html>

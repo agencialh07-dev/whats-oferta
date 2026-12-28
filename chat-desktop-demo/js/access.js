@@ -17,15 +17,17 @@
     if (busy) return;
     busy = true;
     try {
-      const response = await fetch('/api/visitas', {method,cache:'no-store',signal:AbortSignal.timeout(8000)});
+      const response = await fetch('/api/visitas/', {method,cache:'no-store',signal:AbortSignal.timeout(14000)});
       if (!response.ok) throw Error();
       const {count,day} = await response.json();
       if (!Number.isSafeInteger(count) || count < 0 || !day) throw Error();
+      if(counter.dataset.total === String(count) && counter.dataset.day === day){counter.hidden=tutorial.hidden;return;}
+      counter.dataset.total=String(count);counter.dataset.day=day;
       countLabel.textContent = '+' + count.toLocaleString('en-US');
       counter.querySelector('[data-visits]').textContent = count === 1 ? 'visit today' : 'visits today';
       counter.querySelector('time').textContent = day;
       counter.hidden = tutorial.hidden;
-    } catch { counter.hidden = true; }
+    } catch { /* Keep the last confirmed total until the next refresh. */ }
     finally { busy = false; }
   }
   function updateWeekday() {
