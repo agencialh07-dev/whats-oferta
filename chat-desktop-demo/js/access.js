@@ -15,10 +15,17 @@
   const weekday = new Intl.DateTimeFormat('pt-BR', {weekday:'long'});
   const numberFormat = new Intl.NumberFormat('pt-BR');
   let simulatedProfiles = 107123;
-  counter.querySelector('time').textContent = weekday.format(new Date());
+  const dayLabel = counter.querySelector('time');
+  function updateWeekday() {
+    const today = weekday.format(new Date());
+    if (dayLabel.textContent !== today) dayLabel.textContent = today;
+  }
+  updateWeekday();
+  document.addEventListener('visibilitychange', updateWeekday);
   counter.hidden = false;
   const counterTimer = setInterval(() => {
     if (counter.hidden || document.hidden) return;
+    updateWeekday();
     simulatedProfiles += 1 + Math.floor(Math.random() * 3);
     countLabel.textContent = '+' + numberFormat.format(simulatedProfiles);
   }, 2200);
@@ -32,6 +39,7 @@
   document.getElementById('back').onclick = function (event) {
     event.preventDefault();
     form.hidden = true;
+    updateWeekday();
     counter.hidden = false;
     tutorial.hidden = false;
     analyze.focus();
@@ -324,6 +332,7 @@
     entryScreen.querySelector('header').hidden = true;
     load.hidden = false;
     clearInterval(counterTimer);
+    document.removeEventListener('visibilitychange', updateWeekday);
     runPreparation();
   });
 
