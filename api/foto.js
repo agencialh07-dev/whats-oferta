@@ -44,7 +44,7 @@ module.exports=async function handler(req,res){
       if(size>5000000)return stop(502)
       chunks.push(chunk)
     }
-    const avatar=await sharp(Buffer.concat(chunks),{limitInputPixels:16000000}).rotate().resize(100,100).blur(7).jpeg().toBuffer()
+    const avatar=await sharp(Buffer.concat(chunks),{limitInputPixels:16000000}).rotate().resize(100,100).jpeg().toBuffer()
     res.setHeader('Content-Type','image/jpeg')
     return res.status(200).end(avatar)
   }catch{return stop(502)}
