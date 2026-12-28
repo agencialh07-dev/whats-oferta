@@ -93,3 +93,5 @@ body:not(.is-loading) .page {width:100%;padding:0}
   border:1px solid #1a4735;
   border-radius:10px;
 }
+
+#entry-screen #profile-count .demo-label {display:inline;color:#729c87;font-size:11px;letter-spacing:normal}
