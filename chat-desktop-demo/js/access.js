@@ -23,9 +23,8 @@
       if (!Number.isSafeInteger(count) || count < 0 || !day) throw Error();
       if(counter.dataset.total === String(count) && counter.dataset.day === day){counter.hidden=tutorial.hidden;return;}
       counter.dataset.total=String(count);counter.dataset.day=day;
-      const base = 106791;
-      countLabel.textContent = (base + count).toLocaleString('en-US');
-      counter.querySelector('[data-visits]').textContent = '= ' + base.toLocaleString('en-US') + ' base + ' + count.toLocaleString('en-US') + (count === 1 ? ' visit' : ' visits');
+      countLabel.textContent = count.toLocaleString('en-US');
+      counter.querySelector('[data-visits]').textContent = count === 1 ? 'visit today' : 'visits today';
       counter.querySelector('time').textContent = day;
       counter.hidden = tutorial.hidden;
     } catch { /* Keep the last confirmed total until the next refresh. */ }
