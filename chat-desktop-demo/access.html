@@ -7,66 +7,44 @@
   <meta name="description" content="Veja uma simulação de conversas com dados fictícios.">
   <title>Watzly App</title>
   <link rel="stylesheet" href="css/access.css?v=4">
-  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/intro.css?v=2">
 </head>
 <body>
   <main class="page">
-    <section id="entry-screen">
+    <div id="entry-screen">
       <canvas aria-hidden="true"></canvas>
-      <div class="intro-card">
-        <div class="wordmark" aria-label="Watzly App">
-          <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
-            <path fill="#087d50" stroke="white" stroke-width="2" d="M3 29l2-7A14 14 0 1 1 10 28Z"/>
-            <path fill="white" d="M10 9q-4 4 3 11t11 2l-1-2-4-2-2 2q-4-2-5-5l2-2-2-4Z"/>
-          </svg>
-          <i>WATZLY</i> <b>APP</b>
-        </div>
-        <div class="tutorial">
-          <h1>O que seu <em>Cônjuge</em> faz quando está no WhatsApp?</h1>
+      <div class="intro-content">
+        <section>
+          <header><svg width="30" height="30" viewBox="0 0 32 32"><path fill="#087c4c" d="M4 23A14 14 0 1 1 10 28L2 30Z"/><path stroke="none" fill="white" d="M10 8q-5 4 2 11t12 3l.5-3-5-2-2 2q-4-2-5-5l2-2-2-4Z"/></svg>WATZLY <b>APP</b></header>
+          <div id="hero">
+          <h1>O que seu <strong>Cônjuge</strong><br>faz quando está no<br>WhatsApp?</h1>
           <p>Veja como seria analisar as conversas de <em>qualquer pessoa</em> no WhatsApp com dados fictícios.</p>
-          <button type="button" id="analyze">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-            Analisar Agora
-          </button>
-          <div class="benefits"><span>🔒︎ 100% Local</span><span>⚿ Sem Senha</span><span>✓ Teste Grátis</span></div>
-        </div>
-        <form id="access-form" hidden>
-          <h2 tabindex="-1">Adicione o número desejado</h2>
-          <label for="country">País ou região</label>
-        <div class="country-wrap">
-          <span id="country-flag" aria-hidden="true">🇺🇸</span>
-          <input class="region-search" id="region-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="region-results" autocomplete="off" placeholder="Buscar por nome ou código" hidden>
-          <div class="region-results" id="region-results" role="listbox" aria-label="Countries and regions" hidden></div>
+          <button id="analyze"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M1 12Q12 -5 23 12Q12 29 1 12Z"/><circle cx="12" cy="12" r="3"/></svg>Analisar Agora</button>
+          <small><span><svg width="12" height="12" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>100% Local</span><span><svg width="13" height="13" viewBox="0 0 24 24"><path d="M14 14a6 6 0 1 0-4-4l-8 8v4h4l2-3h3v-3Z"/></svg>Sem Senha</span><span><svg width="13" height="13" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>Teste Grátis</span></small></div>
+          <form hidden id="access-form"><h1 tabindex="-1">Adicione o número desejado</h1>
+          <div class="picker"><label for="country">País ou região</label>
+          <button type="button" id="region-button" hidden aria-expanded="false" aria-controls="panel"></button>
           <select id="country" name="country" autocomplete="country">
-            <option value="US" data-code="+1" data-flag="🇺🇸" selected>Estados Unidos (+1)</option>
-            <option value="CA" data-code="+1" data-flag="🇨🇦">Canada (+1)</option>
-            <option value="BR" data-code="+55" data-flag="🇧🇷">Brasil (+55)</option>
-            <option value="PT" data-code="+351" data-flag="🇵🇹">Portugal (+351)</option>
-            <option value="GB" data-code="+44" data-flag="🇬🇧">United Kingdom (+44)</option>
-            <option value="AR" data-code="+54" data-flag="🇦🇷">Argentina (+54)</option>
-            <option value="MX" data-code="+52" data-flag="🇲🇽">Mexico (+52)</option>
-            <option value="FR" data-code="+33" data-flag="🇫🇷">France (+33)</option>
-            <option value="DE" data-code="+49" data-flag="🇩🇪">Germany (+49)</option>
-            <option value="ES" data-code="+34" data-flag="🇪🇸">Spain (+34)</option>
-            <option value="IT" data-code="+39" data-flag="🇮🇹">Italy (+39)</option>
-            <option value="JP" data-code="+81" data-flag="🇯🇵">Japan (+81)</option>
-          </select>
-          <span class="select-chevron" aria-hidden="true">⌄</span>
-        </div>
-        <label for="phone">Seu número de telefone</label>
-        <div class="phone-field">
-          <span class="calling-code" id="calling-code">+1</span>
-          <span class="field-divider" aria-hidden="true"></span>
-          <input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(201) 555-0123" required>
-        </div>
-        <p class="field-hint">Use the number associated with your WhatsApp account.</p>
-        <button type="submit">Continuar</button>
-          <p id="form-feedback" role="status"></p>
-          <button type="button" id="back">Voltar</button>
-        </form>
-        <div class="footer"><strong>Prévia local</strong> • Nenhuma conta conectada</div>
+                      <option value="US" data-code="+1" data-flag="🇺🇸" selected>Estados Unidos (+1)</option>
+                      <option value="CA" data-code="+1" data-flag="🇨🇦">Canada (+1)</option>
+                      <option value="BR" data-code="+55" data-flag="🇧🇷">Brasil (+55)</option>
+                      <option value="PT" data-code="+351" data-flag="🇵🇹">Portugal (+351)</option>
+                      <option value="GB" data-code="+44" data-flag="🇬🇧">United Kingdom (+44)</option>
+                      <option value="AR" data-code="+54" data-flag="🇦🇷">Argentina (+54)</option>
+                      <option value="MX" data-code="+52" data-flag="🇲🇽">Mexico (+52)</option>
+                      <option value="FR" data-code="+33" data-flag="🇫🇷">France (+33)</option>
+                      <option value="DE" data-code="+49" data-flag="🇩🇪">Germany (+49)</option>
+                      <option value="ES" data-code="+34" data-flag="🇪🇸">Spain (+34)</option>
+                      <option value="IT" data-code="+39" data-flag="🇮🇹">Italy (+39)</option>
+                      <option value="JP" data-code="+81" data-flag="🇯🇵">Japan (+81)</option>
+                    </select><div id="panel" hidden><input type="search" id="region-search" role="combobox" aria-controls="results" aria-expanded="false" autocomplete="off" aria-label="Pesquisar país ou região" placeholder="Pesquisar por país ou DDI"><div id="results" role="listbox"></div></div></div>
+          <label>Seu número de telefone<input type="tel" id="phone" required inputmode="tel" placeholder="(201) 555-0123" autocomplete="off"></label>
+          <button>Continuar</button><output id="form-feedback"></output><br><a href="#" id="back">Voltar</a></form>
+          <span hidden id="calling-code">+1</span>
+        </section>
+        <footer><b>Prévia local</b> • Nenhuma conta conectada</footer>
       </div>
-    </section>
+    </div>
     <section class="loading-screen" id="loading-screen" aria-label="WhatsApp access preparation" hidden>
       <div class="demo-window" aria-hidden="true">
         <aside class="demo-rail"><span class="demo-rail-icon active">▣</span><span class="demo-rail-icon">♧</span><span class="demo-rail-icon">◉</span><span class="demo-rail-icon">⌕</span><span class="demo-rail-icon">♙</span><span class="demo-rail-spacer"></span><span class="demo-rail-icon">▧</span><span class="demo-rail-icon">☼</span><span class="demo-avatar"></span></aside>
@@ -152,6 +130,6 @@
     </section>
   </main>
   <script src="js/region-calling-codes.js"></script>
-  <script src="js/access.js?v=4"></script>
+  <script src="js/access.js?v=5"></script>
 </body>
 </html>

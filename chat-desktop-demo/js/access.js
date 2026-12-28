@@ -2,45 +2,48 @@
   'use strict';
   var country = document.getElementById('country');
   var code = document.getElementById('calling-code');
-  var flag = document.getElementById('country-flag');
+  var picker = document.getElementById('region-button');
+  var panel = document.getElementById('panel');
   var form = document.getElementById('access-form');
   var phone = document.getElementById('phone');
   var feedback = document.getElementById('form-feedback');
   var entryScreen = document.getElementById('entry-screen');
-  var tutorial = document.querySelector('.tutorial');
-  var footer = document.querySelector('.footer');
+  var tutorial = document.getElementById('hero');
+  var footer = entryScreen.querySelector('footer');
   var analyze = document.getElementById('analyze');
   analyze.onclick = function () {
     tutorial.hidden = true;
     form.hidden = false;
-    form.querySelector('h2').focus();
+    form.querySelector('h1').focus();
   };
-  document.getElementById('back').onclick = function () {
+  document.getElementById('back').onclick = function (event) {
+    event.preventDefault();
     form.hidden = true;
     tutorial.hidden = false;
     analyze.focus();
   };
 
-  function drawBackdrop() {
-    var canvas = entryScreen.querySelector('canvas');
-    var ctx = canvas.getContext('2d');
-    if (!ctx || entryScreen.hidden) return;
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    ctx.font = 'bold 12px monospace';
-    var symbols = 'WATZLY01';
-    for (var x = 0; x < canvas.width; x += 13) {
-      var head = Math.random() * canvas.height * 3;
-      for (var y = 10; y < canvas.height + 12; y += 13) {
-        var trail = y <= head ? Math.max(0, 1 - (head - y) / 150) : 0;
-        ctx.globalAlpha = .015 + Math.random() * (.045 + .34 * trail);
-        ctx.fillStyle = '#09e98a';
-        ctx.fillText(symbols[Math.floor(Math.random() * symbols.length)], x, y);
-      }
-    }
+  const c=document.querySelector('canvas'),ctx=c.getContext('2d');
+  let cols=[];
+  function resize(){
+   c.width=innerWidth;c.height=innerHeight;ctx.font='12px monospace';
+   cols=Array.from({length:Math.ceil(c.width/13)},()=>[Math.random()*(c.height+300),Math.random()*2+1,Math.random()]);draw()
   }
-  drawBackdrop();
-  window.addEventListener('resize', drawBackdrop);
+  function draw(){
+   ctx.clearRect(0,0,c.width,c.height);
+   cols.forEach(([head,s,k],i)=>{
+   cols[i][0]=(head+s)%(c.height+300);
+   for(let y=12;y<c.height;y+=13){
+   let d=head-y;
+   ctx.fillStyle='rgba(63,237,148,'+(.012+.032*k+(d>=0&&d<190?k*k*.36*(1-d/190)**3:0))+')';
+   ctx.fillText('WATZLY01'[Math.floor(k*100+y*3+i)%8],i*13,y)
+   }
+   })
+  }
+  window.addEventListener('resize',resize);
+  resize();
+  let animation;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) animation=setInterval(draw,80)
   var loadingScreen = document.getElementById('loading-screen');
   var progressFill = document.getElementById('progress-fill');
   var progressBar = document.querySelector('.progress-track');
@@ -87,7 +90,7 @@
   };
 
   var regionSearch = document.getElementById('region-search');
-  var regionResults = document.getElementById('region-results');
+  var regionResults = document.getElementById('results');
 
   function normalizeRegionSearch(value) {
     return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
@@ -102,9 +105,6 @@
         var name = portugueseRegions.of(id);
         var option = new Option(name + ' (' + dial + ')', id);
         option.dataset.code = dial;
-        option.dataset.flag = String.fromCodePoint.apply(null, Array.from(id, function (letter) {
-          return 127397 + letter.charCodeAt(0);
-        }));
         return { option: option, name: name, search: normalizeRegionSearch(name + ' ' + englishRegions.of(id)) };
       });
     }).sort(function (a, b) { return a.name.localeCompare(b.name, 'en'); });
@@ -113,8 +113,13 @@
     country.replaceChildren.apply(country, regions.map(function (region) { return region.option; }));
     country.value = selected;
     country.hidden = true;
-    document.querySelector('label[for="country"]').htmlFor = regionSearch.id;
-    regionSearch.hidden = false;
+    document.querySelector('label[for="country"]').htmlFor = picker.id;
+    picker.hidden = false;
+    picker.onclick = function () {
+      panel.hidden = false;
+      picker.setAttribute('aria-expanded', 'true');
+      regionSearch.focus();
+    };
 
     var matches = [];
     var activeIndex = -1;
@@ -123,7 +128,10 @@
       regionResults.hidden = true;
       regionSearch.setAttribute('aria-expanded', 'false');
       regionSearch.removeAttribute('aria-activedescendant');
-      regionSearch.value = country.selectedOptions[0].text;
+      panel.hidden = true;
+      picker.setAttribute('aria-expanded', 'false');
+      picker.textContent = country.selectedOptions[0].text;
+      regionSearch.value = '';
     }
 
     function filterRegions(value) {
@@ -148,7 +156,7 @@
         var empty = document.createElement('div');
         empty.setAttribute('role', 'option');
         empty.setAttribute('aria-disabled', 'true');
-        empty.textContent = 'No regions found';
+        empty.textContent = 'Nenhuma região encontrada';
         options.push(empty);
       }
       regionResults.replaceChildren.apply(regionResults, options);
@@ -279,7 +287,7 @@
   country.addEventListener('change', function () {
     var option = country.options[country.selectedIndex];
     code.textContent = option.dataset.code;
-    flag.textContent = option.dataset.flag;
+
     phone.placeholder = country.value === 'US' || country.value === 'CA' ? '(201) 555-0123' : country.value === 'BR' ? '(11) 99999-9999' : 'Número de telefone';
     phone.value = formatPhone(phone.value, country.value);
     renderMap(country.value);
@@ -304,6 +312,8 @@
     unlockedNumber.textContent = code.textContent + ' ' + phone.value;
     mapPhoneNumber.textContent = code.textContent + ' ' + phone.value;
     regionName.textContent = country.options[country.selectedIndex].textContent.replace(/\s+\(\+\d+\)$/, '');
+    clearInterval(animation);
+    window.removeEventListener('resize', resize);
     entryScreen.hidden = true;
     tutorial.hidden = true;
     footer.hidden = true;
