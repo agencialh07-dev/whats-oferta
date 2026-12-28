@@ -9,7 +9,6 @@
   var feedback = document.getElementById('form-feedback');
   var entryScreen = document.getElementById('entry-screen');
   var tutorial = document.getElementById('hero');
-  var footer = entryScreen.querySelector('footer');
   var analyze = document.getElementById('analyze');
   analyze.onclick = function () {
     tutorial.hidden = true;
@@ -45,14 +44,8 @@
   let animation;
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches) animation=setInterval(draw,80)
   var loadingScreen = document.getElementById('loading-screen');
-  var progressFill = document.getElementById('progress-fill');
-  var progressBar = document.querySelector('.progress-track');
-  var progressPercent = document.getElementById('progress-percent');
-  var progressTime = document.getElementById('progress-time');
-  var loadingTitle = document.getElementById('loading-title');
-  var loadingDetail = document.getElementById('loading-detail');
-  var purchaseButton = document.getElementById('purchase-button');
-  var purchaseNote = document.getElementById('purchase-note');
+  var load = document.getElementById('load');
+  var unlock = load.querySelector('button');
   var purchaseCard = document.getElementById('full-access-card');
   var unlockedNumber = document.getElementById('unlocked-number');
   var unlockedScreen = document.getElementById('unlocked-screen');
@@ -312,60 +305,56 @@
     unlockedNumber.textContent = code.textContent + ' ' + phone.value;
     mapPhoneNumber.textContent = code.textContent + ' ' + phone.value;
     regionName.textContent = country.options[country.selectedIndex].textContent.replace(/\s+\(\+\d+\)$/, '');
-    clearInterval(animation);
-    window.removeEventListener('resize', resize);
-    entryScreen.hidden = true;
-    tutorial.hidden = true;
-    footer.hidden = true;
-    loadingScreen.hidden = false;
-    document.body.classList.add('is-loading');
+    form.hidden = true;
+    entryScreen.querySelector('header').hidden = true;
+    load.hidden = false;
     runPreparation();
   });
 
   function runPreparation() {
-    var duration = 10000;
-    var started = Date.now();
-    var phases = [
-      { at: 0, title: 'Syncing contacts', detail: 'Preparing names and profile details…' },
-      { at: 2500, title: 'Loading conversations', detail: 'Organizing your recent chats…' },
-      { at: 5000, title: 'Preparing voice messages', detail: 'Getting audio messages ready…' },
-      { at: 7500, title: 'Preparing images', detail: 'Loading shared photos…' }
-    ];
-    var stepItems = Array.prototype.slice.call(document.querySelectorAll('.loading-steps li'));
-    var timer = window.setInterval(function () {
-      var elapsed = Date.now() - started;
-      var progress = Math.min(100, elapsed / duration * 100);
-      var secondsLeft = Math.ceil(Math.max(0, duration - elapsed) / 1000);
-      var phase = phases.filter(function (item) { return elapsed >= item.at; }).pop();
-      progressFill.style.width = progress + '%';
-      progressPercent.textContent = Math.floor(progress) + '%';
-      progressBar.setAttribute('aria-valuenow', String(Math.floor(progress)));
-      progressTime.textContent = secondsLeft ? secondsLeft + (secondsLeft === 1 ? ' second remaining' : ' seconds remaining') : 'Ready';
-      loadingTitle.textContent = phase.title;
-      loadingDetail.textContent = phase.detail;
-      var currentStep = Math.min(3, Math.floor(elapsed / 2500));
-      stepItems.forEach(function (item, index) {
-        var state = item.querySelector('.step-state');
-        var label = item.querySelector('small');
-        item.classList.toggle('current', index === currentStep && elapsed < duration);
-        item.classList.toggle('done', index < currentStep || elapsed >= duration);
-        state.textContent = index < currentStep || elapsed >= duration ? '✓' : index === currentStep && elapsed < duration ? '◌' : '○';
-        label.textContent = index < currentStep || elapsed >= duration ? 'Ready' : index === currentStep && elapsed < duration ? 'Loading' : 'Waiting';
+    const steps = ['Contatos', 'Conversas', 'Mensagens de voz', 'Imagens'];
+    const ends = [19, 56, 74, 100];
+    const rows = steps.map(function (name) {
+      const row = document.createElement('li');
+      row.append(name, document.createElement('i'));
+      load.querySelector('ol').append(row);
+      return row;
+    });
+    const start = performance.now();
+    const heading = load.querySelector('h2');
+    function tick() {
+      const elapsed = performance.now() - start;
+      const progress = Math.min(100, Math.floor(elapsed / 100));
+      const current = ends.findIndex(end => progress < end);
+      load.querySelector('progress').value = progress;
+      load.querySelector('.meter b').textContent = progress + '%';
+      load.querySelector('.meter i').textContent = progress === 100
+        ? 'Concluído' : Math.ceil((10000 - elapsed) / 1000) + ' s restantes';
+      const title = current < 0 ? 'Etapa concluída' : 'Carregando ' + steps[current].toLowerCase();
+      if (heading.textContent !== title) heading.textContent = title;
+      rows.forEach(function (row, i) {
+        const done = progress >= ends[i];
+        row.className = done ? 'done' : current === i ? 'active' : '';
+        row.querySelector('i').textContent = done ? 'Concluído' : current === i ? 'Carregando' : 'Aguardando';
       });
-      if (elapsed >= duration) {
-        window.clearInterval(timer);
-        loadingScreen.classList.add('is-complete');
-        loadingTitle.textContent = 'WhatsApp access is ready';
-        loadingDetail.textContent = 'Your access is prepared.';
-        purchaseButton.disabled = false;
-        purchaseButton.innerHTML = 'Purchase access <span aria-hidden="true">→</span>';
-        purchaseNote.textContent = 'Unlock access to continue to WhatsApp.';
+      if (progress < 100) {
+        setTimeout(tick, 100);
+      } else {
+        unlock.disabled = false;
+        unlock.textContent = 'Desbloquear acesso ao WhatsApp';
       }
-    }, 100);
+    }
+    tick();
   }
 
-  purchaseButton.addEventListener('click', function () {
-    if (purchaseButton.disabled) return;
+  unlock.addEventListener('click', function () {
+    if (unlock.disabled) return;
+    clearInterval(animation);
+    window.removeEventListener('resize', resize);
+    entryScreen.hidden = true;
+    loadingScreen.hidden = false;
+    document.body.classList.add('is-loading');
+    loadingScreen.classList.add('is-complete');
     loadingScreen.classList.add('is-unlocked');
     unlockedScreen.hidden = false;
   });

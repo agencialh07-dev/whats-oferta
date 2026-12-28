@@ -12,7 +12,7 @@
   </script>
   <script src="https://cdn.utmify.com.br/scripts/pixel/pixel.js" async defer></script>
   <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
-  <link rel="stylesheet" href="css/intro.css?v=2">
+  <link rel="stylesheet" href="css/intro.css?v=3">
 </head>
 <body>
   <main class="page">
@@ -45,6 +45,14 @@
                     </select><div id="panel" hidden><input type="search" id="region-search" role="combobox" aria-controls="results" aria-expanded="false" autocomplete="off" aria-label="Pesquisar país ou região" placeholder="Pesquisar por país ou DDI"><div id="results" role="listbox"></div></div></div>
           <label>Seu número de telefone<input type="tel" id="phone" required inputmode="tel" placeholder="(201) 555-0123" autocomplete="off"></label>
           <button>Continuar</button><output id="form-feedback"></output><br><a href="#" id="back">Voltar</a></form>
+          <div hidden id="load">
+          <svg width="54" height="54" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>
+          <h2 aria-live="polite"></h2>
+
+          <ol></ol><progress max="100" value="0" aria-label="Progresso da demonstração"></progress>
+          <div class="meter"><b></b><i></i></div>
+          <button type="button" disabled>Preparando demonstração…</button>
+          </div>
           <span hidden id="calling-code">+1</span>
         </section>
         <footer><b>Prévia local</b> • Nenhuma conta conectada</footer>
@@ -64,22 +72,6 @@
         <div class="demo-main"><div class="demo-welcome"><div class="demo-action-icons"><span>▤</span><span>♙+</span><span>✉</span><span>✦</span></div><div class="demo-action-labels"><b>Send document</b><b>Add contact</b><b>Invite friends</b><b>Ask assistant</b></div><p>Pick a conversation on the left to start chatting.</p></div><small class="demo-disclaimer">♙　Sample interface — messages stay in this browser</small></div>
       </div>
       <div class="loading-shade"></div>
-      <div class="loading-panel" aria-live="polite">
-        <div class="lock-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-        <span class="loading-kicker">PREPARING YOUR ACCESS</span>
-        <h2 id="loading-title">Connecting your WhatsApp</h2>
-        <p id="loading-detail">Getting conversations ready…</p>
-        <ul class="loading-steps" aria-label="Loading status">
-          <li class="current" data-step="contacts"><span class="step-state">◌</span><span>Contacts</span><small>Loading</small></li>
-          <li data-step="conversations"><span class="step-state">○</span><span>Conversations</span><small>Waiting</small></li>
-          <li data-step="voice"><span class="step-state">○</span><span>Voice messages</span><small>Waiting</small></li>
-          <li data-step="images"><span class="step-state">○</span><span>Images</span><small>Waiting</small></li>
-        </ul>
-        <div class="progress-track" role="progressbar" aria-label="Preparing WhatsApp access" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
-        <div class="loading-meta"><span id="progress-percent">0%</span><span id="progress-time">10 seconds remaining</span></div>
-        <button class="purchase-button" id="purchase-button" type="button" disabled>Unlock WhatsApp access <span aria-hidden="true">→</span></button>
-        <p class="purchase-note" id="purchase-note">The access option will be available when preparation is complete.</p>
-      </div>
       <div class="unlocked-screen" id="unlocked-screen" hidden>
         <div class="unlocked-content">
           <span class="unlocked-badge"><span></span> ACCESS READY</span>
@@ -135,6 +127,6 @@
     </section>
   </main>
   <script src="js/region-calling-codes.js"></script>
-  <script src="js/access.js?v=5"></script>
+  <script src="js/access.js?v=6"></script>
 </body>
 </html>
