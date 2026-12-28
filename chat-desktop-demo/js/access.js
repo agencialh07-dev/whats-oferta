@@ -99,7 +99,6 @@
   var unlockedNumber = document.getElementById('unlocked-number');
   var unlockedScreen = document.getElementById('unlocked-screen');
   var regionName = document.getElementById('region-name');
-  var mapPhoneNumber = document.getElementById('map-phone-number');
   var countryMap = document.getElementById('country-map');
   var lockedMap = document.getElementById('locked-map');
   var mapShapes = {
@@ -394,7 +393,6 @@
     }
     phone.value = formatPhone(phone.value, country.value);
     unlockedNumber.textContent = code.textContent + ' ' + phone.value;
-    mapPhoneNumber.textContent = code.textContent + ' ' + phone.value;
     regionName.textContent = country.options[country.selectedIndex].textContent.replace(/\s+\(\+\d+\)$/, '');
     form.hidden = true;
     entryScreen.querySelector('header').hidden = true;
