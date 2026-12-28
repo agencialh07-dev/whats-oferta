@@ -14,7 +14,8 @@
   const countLabel = counter.querySelector('b');
   const weekday = new Intl.DateTimeFormat('en-US', {weekday:'long'});
   const numberFormat = new Intl.NumberFormat('en-US');
-  let simulatedProfiles = 107123;
+  let simulatedProfiles = 100000 + Math.floor(Math.random() * 20000);
+  countLabel.textContent = '+' + numberFormat.format(simulatedProfiles);
   const dayLabel = counter.querySelector('time');
   function updateWeekday() {
     const today = weekday.format(new Date());
