@@ -69,7 +69,7 @@
   window.addEventListener('resize',resize);
   resize();
   let animation;
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) animation=setInterval(draw,80)
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) animation=setInterval(draw,40)
   var loadingScreen = document.getElementById('loading-screen');
   var load = document.getElementById('load');
   var unlock = load.querySelector('button');
