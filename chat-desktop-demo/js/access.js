@@ -55,7 +55,7 @@
   const cell = 13;
   const symbols = 'WATZLY01';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let drops, animation, lastFrame = 0;
+  let drops, lastFrame = 0;
 
   function advanceRain() {
     ctx.fillStyle = 'rgba(2,5,5,0.095)';
@@ -87,11 +87,11 @@
       advanceRain();
       lastFrame += 32;
     }
-    animation = requestAnimationFrame(animateRain);
+    requestAnimationFrame(animateRain);
   }
   window.addEventListener('resize', resize);
   resize();
-  if (!reduced.matches) animation = requestAnimationFrame(animateRain);
+  if (!reduced.matches) requestAnimationFrame(animateRain);
   var loadingScreen = document.getElementById('loading-screen');
   var load = document.getElementById('load');
   var unlock = load.querySelector('button');
@@ -461,8 +461,7 @@
 
   unlock.addEventListener('click', function () {
     if (unlock.disabled) return;
-    cancelAnimationFrame(animation);
-    window.removeEventListener('resize', resize);
+    unlockedScreen.prepend(canvas);
     entryScreen.hidden = true;
     loadingScreen.hidden = false;
     document.body.classList.add('is-loading');
