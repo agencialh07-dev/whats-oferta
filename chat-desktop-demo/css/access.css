@@ -89,3 +89,49 @@
   .feature-track .access-includes {width:100%;flex-wrap:wrap;padding:0}
   .feature-track [aria-hidden] {display:none}
 }
+
+/* Location preview */
+.location-card {
+  --map-accent:#54eca3;
+  padding:clamp(14px,3vw,24px);
+  border:1px solid #244c3b;
+  border-radius:20px;
+  background:radial-gradient(ellipse at top,#15332680,transparent 68%),#0b1511;
+  box-shadow:0 12px 30px #0003;
+}
+.location-card .location-heading {
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:10px;
+  margin:0 auto 17px;
+}
+.location-heading .gallery-kicker {display:block;color:#95bbaa;font:700 10px/1.3 system-ui;letter-spacing:.2em}
+.location-heading #location-title {margin:5px 0 0;font-size:clamp(20px,3vw,24px);line-height:1.2}
+.location-heading .region-chip {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  max-width:100%;white-space:normal;overflow-wrap:anywhere;
+  padding:5px 12px;background:#133326;border-color:#295b44;color:#ceefdd;font:600 12px/1.4 system-ui;
+}
+.region-chip::before {content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--map-accent)}
+.location-card .locked-map {
+  width:100%;aspect-ratio:auto;height:clamp(165px,33vw,260px);min-height:0;
+  border:1px solid #2c5945;border-radius:14px;
+  background:radial-gradient(ellipse at center,#204c39,#0b211b 80%);
+}
+.locked-map::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(#9dfbd910 1px,transparent 1px),linear-gradient(90deg,#9dfbd910 1px,transparent 1px);
+  background-position:center;background-size:28px 28px;
+}
+.locked-map .country-map {inset:0;width:100%;height:100%;opacity:.82;filter:blur(2px)}
+.locked-map .map-country-shape {fill:#418662;stroke:#85dbab}
+.locked-map .map-country-borders path {stroke:#194b37}
+.locked-map .map-city {fill:#adffd8;stroke:#397257}
+.locked-map .map-lock {background:transparent;backdrop-filter:none}
+.locked-map .map-lock::before {
+  width:58px;height:58px;background:#09251df5;border:1px solid #9dfbd9;
+  box-shadow:0 0 0 8px #62ffc523,0 0 0 9px #a6ffdb38,0 6px 22px #001e19aa;
+}
+.locked-map .map-lock svg {width:29px;height:29px;color:#ecfff8}
+.location-card .map-locked-label {margin:17px 0 0;color:#abd5c1;font-size:10px;letter-spacing:.18em;line-height:1.4}
