@@ -352,6 +352,12 @@
       try{
         const response=await fetch('/api/foto/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
         if(controller.signal.aborted)return;
+        if(response.status===204){
+          showPhotoStatus(response.headers.get('X-Photo-Status')==='private'
+            ? "The profile photo is unavailable because it isn't public."
+            : 'No public profile photo was found.')
+          return;
+        }
         if(response.status!==200||response.headers.get('Content-Type')!=='image/jpeg')throw Error();
         const blob=await response.blob();
         if(controller.signal.aborted)return;

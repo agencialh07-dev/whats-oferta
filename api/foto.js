@@ -31,7 +31,11 @@ module.exports=async function handler(req,res){
     if(!result.ok)return stop(result.status===429?429:502)
     const [row]=await result.json()
     if(!row?._success||row.phone!==parsed.number)return stop(502)
-    if(['not_set','not_on_whatsapp','unauthorized'].includes(row.photo_status))return stop(204)
+    if(row.photo_status==='unauthorized'){
+      res.setHeader('X-Photo-Status','private')
+      return stop(204)
+    }
+    if(['not_set','not_on_whatsapp'].includes(row.photo_status))return stop(204)
     if(row.photo_status!=='ok')return stop(502)
     const url=new URL(row.photo_url)
     if(url.origin!=='https://api.enrich-crm.com'||!url.pathname.startsWith('/wa-photo/'))return stop(502)
