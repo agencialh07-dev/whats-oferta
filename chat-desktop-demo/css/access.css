@@ -74,3 +74,18 @@
 .purchase-description strong {color:#28d981}
 .access-card-copy .purchase-description {max-width:38ch;margin:0 auto;color:#e0ece4;font-size:14px;line-height:1.5;text-wrap:balance}
 .purchase-description strong {white-space:nowrap}
+
+.full-access-card .access-card-copy {width:100%;min-width:0}
+.access-card-copy .access-price {margin-top:12px;justify-items:center}
+.full-access-card .access-checkout {grid-template-columns:1fr;padding-top:0;border:0}
+.feature-banner {margin-top:18px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.feature-track {display:flex;width:max-content;animation:watzly-scroll 17s linear infinite}
+.feature-track .access-includes {flex:none;flex-wrap:nowrap;gap:10px;margin:0;padding:0 10px 0 0;white-space:nowrap}
+.feature-banner:is(:hover,:active) .feature-track {animation-play-state:paused}
+@keyframes watzly-scroll {to{transform:translateX(calc(-100% / 3))}}
+@media (prefers-reduced-motion:reduce){
+  .feature-banner {mask-image:none}
+  .feature-track {animation:none;width:100%}
+  .feature-track .access-includes {width:100%;flex-wrap:wrap;padding:0}
+  .feature-track [aria-hidden] {display:none}
+}
