@@ -68,8 +68,9 @@
 
 #unlocked-screen {background:#020405;isolation:isolate}
 #unlocked-screen > canvas {position:fixed;inset:0;z-index:-1;pointer-events:none;width:100vw;height:100vh}
-.purchase-logo {font:italic 1000 12px Arial,sans-serif;letter-spacing:-.6px;color:white;text-shadow:0 0 10px #25d36680}
-.purchase-logo svg {display:block;margin:0 auto 2px;filter:drop-shadow(0 0 4px #12ce7066)}
-.purchase-logo b,.purchase-description strong {color:#28d981}
+.purchase-logo {text-align:center;white-space:nowrap;font:italic 1000 12px Arial,sans-serif;letter-spacing:-.6px;color:white;text-shadow:0 0 10px #25d36680}
+.purchase-logo svg {display:block;width:30px;height:30px;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 2px;filter:drop-shadow(0 0 4px #12ce7066)}
+.purchase-logo b {font-style:normal;color:#28d981}
+.purchase-description strong {color:#28d981}
 .access-card-copy .purchase-description {max-width:38ch;margin:0 auto;color:#e0ece4;font-size:14px;line-height:1.5;text-wrap:balance}
 .purchase-description strong {white-space:nowrap}
